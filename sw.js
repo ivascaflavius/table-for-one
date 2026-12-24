@@ -123,6 +123,7 @@ const FILES = [
   'js/shell/motion.js',
   'js/shell/navigation.js',
   'js/shell/phone.js',
+  'js/shell/pictures.js',
   'js/shell/profile.js',
   'js/shell/records.js',
   'js/shell/rng.js',

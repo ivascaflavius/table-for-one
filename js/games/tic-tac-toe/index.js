@@ -12,6 +12,7 @@ const t = T.g.noughts;
 export default {
   id: 'noughts',
   makerVersion: 1,
+  images: ['slate', 'chalk-grid', 'chalk', 'mahogany', 'waiter-face'],
   demo,
   create,
   reduce,

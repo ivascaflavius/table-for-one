@@ -12,6 +12,7 @@ const t = T.g.four;
 export default {
   id: 'four',
   makerVersion: 1,
+  images: ['discs', 'brass', 'waiter-face'],
   demo,
   create,
   reduce,

@@ -4,7 +4,7 @@
 
 FOLDER holds the original AI pictures, which are too large for the repository:
 cafe, waiter, clocks, lamp, plant, cat, gramophone, machine, tram, harbour,
-reef, clockmaker, pastry and library, all .jpg.
+reef, clockmaker and pastry, all .jpg.
 Needs Python with numpy, scipy, opencv-python and playwright, and Chrome.
 """
 import os

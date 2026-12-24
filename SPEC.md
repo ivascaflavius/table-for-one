@@ -90,9 +90,9 @@ The numbers were checked by simulation and are meant to be adjusted by playing.
 Bring the café's old coffee machine back to life.
 
 - A grid of pipe pieces, one boiler and one or more gauges. **Tap a piece to turn it a quarter.** Pieces are straight, corner, T and cross.
-- **Solved** when every gauge has enough pressure and nothing leaks. Steam shows as it spreads, and an open end that has steam puffs.
+- **Solved** when every gauge has enough pressure and nothing leaks. Arrows in the pipes show which way the steam goes, away from the boiler, and an open end that has steam puffs. A pipe that's cut off loses its steam at once.
 - **Pressure:** steam leaves the boiler with a set pressure and loses 1 for each piece it passes on the shortest open route. Each gauge shows the least it needs, so a long detour may not be enough.
-- **Valves:** a valve blocks its pipe until the handwheel of the same shape has steam. Once open, it stays open only while its handwheel has steam.
+- **Valves:** a valve blocks its pipe until the handwheel with the same mark has steam. The marks are a dot and a cross, never anything that looks like an arrow. Once open, it stays open only while its handwheel has steam.
 - Any arrangement that meets the goal counts, not only the one it was made from.
 
 | Level | Grid | Gauges | Pressure matters | Valves |
@@ -110,7 +110,7 @@ Bring the café's old coffee machine back to life.
 A tray of covered saucers. Some hold a full cup. Find them without lifting one.
 
 - **Lift** a saucer: if it's safe, a number says how many of its eight neighbours are full. A zero lifts its neighbours too. Lift every safe saucer to finish.
-- **Mark** the ones you think are full. Marks don't count for anything and a marked saucer can't be lifted by accident.
+- **Mark** the ones you think are full. Marks don't count for anything and a marked saucer can't be lifted by accident. A number with more marks around it than cups turns red, and the count says how many marks are too many.
 - **No guessing, ever.** One safe patch is already lifted at the start, and from there every board can be finished by reasoning alone.
 - **Touch:** tap lifts, press and hold marks. A Lift / Mark switch below the board swaps them for people who prefer tapping. With a mouse, right-click marks. Tapping a number whose full neighbours are all marked lifts the rest.
 - **A spill** doesn't end the round. The cup is wiped up and marked, and you carry on for one star.
@@ -200,7 +200,7 @@ Slide the coins together, and keep a few for a rainy day.
 Find the pairs in as few turns as you can.
 
 - Turn over two cards. A pair stays open, anything else turns back. Turning two cards is one turn.
-- The cards show things from the café and from its paintings: the cat, a lamp, a tram, a turtle. Each is recognisable by its shape alone.
+- The cards show things from the café and from its paintings: the cat, a lamp, a tram, a turtle. All stand on the same plain card, cut out of their paintings where needed, and each is recognisable by its shape alone.
 
 | Level | Cards | Great (★★★) | Good (★★) |
 |---|---|---|---|
@@ -367,6 +367,7 @@ js/
     versus.js  throw.js  throw-view.js   what both games against him share
     icons.js  dom.js  motion.js
     profile.js  rng.js  settings.js
+    pictures.js      fetches a game's pictures before its board is shown
     navigation.js  updates.js  phone.js  errors.js
     audio.js  demo.js
   screens/           play.js, the other screens, dialogs
@@ -393,6 +394,7 @@ The shell never contains rules for a particular game, and a game never touches s
 export default {
   id: 'pipes',
   makerVersion: 1,            // goes up when the same seed would give a different board
+  images: ['pipes'],          // from images/, fetched before the board is shown
   demo,                       // { create(), moves }: how to play, as legal moves
 
   // Pure: no DOM, no clock, no Math.random()
@@ -475,7 +477,7 @@ For the boards, over at least 500 seeds for each level:
 
 For the waiter, a few hundred simulated games: Strong beats Medium, Medium beats Mild, and Strong can be beaten.
 
-For the rest: every phrase exists in both languages, pictures carry no hidden data, every file is in `sw.js`, and links are checked safely. What only shows in a browser is checked by hand before a release: every screen from 320 × 568 to 2560 × 1080, both languages and themes, playing by touch, mouse and keys, Back, and offline.
+For the rest: every phrase exists in both languages, pictures carry no hidden data, every file is in `sw.js`, and links are checked safely. What only shows in a browser is checked by hand before a release, in Chrome and in Safari or another WebKit browser: every screen from 320 × 568 to 2560 × 1080, both languages and themes, playing by touch, mouse and keys, Back, and offline.
 
 ## 9. Ideas for later
 

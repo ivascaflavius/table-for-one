@@ -104,7 +104,7 @@ export const en = {
       line: 'Lift every empty saucer. Leave the full cups covered.',
       levels: ['7 × 9, 9 full cups', '8 × 11, 15 full cups', '9 × 13, 24 full cups'],
       how: ['A number says how many of the eight saucers around it hide a full cup.', 'Tap to lift a saucer. Press and hold to mark a full one.', 'You never have to guess.'],
-      status: (left) => `Full cups left ${left}`,
+      status: (left) => (left < 0 ? `${count(-left, 'mark', 'marks')} too many` : `Full cups left ${left}`),
       done: (spills) => (spills ? `${count(spills, 'cup', 'cups')} spilled` : 'Not a drop spilled'),
       lift: 'Lift',
       mark: 'Mark',
@@ -113,6 +113,7 @@ export const en = {
       spilled: 'spilled',
       empty: 'nothing around',
       around: (n) => `${n} around`,
+      over: 'too many marks around',
       cell: (row, col, what) => `Row ${row}, ${col}: ${what}`,
       oops: 'Oops! It’s wiped up. Carry on for one star.',
       hints: {
@@ -209,7 +210,7 @@ export const en = {
       hidden: 'face down',
       motifs: {
         cat: 'cat', lamp: 'table lamp', plant: 'ivy', gramophone: 'gramophone', machine: 'coffee machine', waiter: 'the waiter', cup: 'coffee cup', cuckoo: 'cuckoo clock',
-        tram: 'tram', boat: 'fishing boat', turtle: 'turtle', fish: 'clownfish', lantern: 'lantern', cake: 'tower of cream puffs', armchair: 'armchair',
+        tram: 'tram', boat: 'rowing boat', turtle: 'turtle', fish: 'clownfish', lantern: 'lantern', cake: 'tower of cream puffs', watch: 'pocket watch',
       },
     },
     noughts: {

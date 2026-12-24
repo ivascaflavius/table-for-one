@@ -17,6 +17,7 @@ import { newSeed } from './shell/rng.js';
 import { DAILY_LEVEL, seedOn, today } from './shell/daily.js';
 import { readLink } from './shell/share.js';
 import { load, store } from './shell/save.js';
+import { loadPictures } from './shell/pictures.js';
 import * as Updates from './shell/updates.js';
 import { isGame, loadGame } from './games/index.js';
 import { createPlay } from './screens/play.js';
@@ -98,13 +99,14 @@ function render() {
 }
 
 function go(screen) {
+  showing++;
   if (screen !== 'play' && app.play) { app.play.destroy(); app.play = null; }
   app.screen = screen;
   app.dialogs = [];
   render();
 }
 function open(name, details = {}) { app.dialogs = [...app.dialogs, { name, ...details }]; render(); }
-function close() { app.dialogs = app.dialogs.slice(0, -1); render(); }
+function close() { showing++; app.dialogs = app.dialogs.slice(0, -1); render(); }
 /** A question with one way to say yes. */
 function ask({ title, text, yes }, act) { open('ask', { title, text, yes, act }); }
 
@@ -119,16 +121,20 @@ function openGame(id) {
   app.game = id;
   go('game');
   // Some pages show more once the game itself has arrived.
-  loadGame(id).then((game) => { if (game.extras && app.screen === 'game' && app.game === id) render(); }, () => {});
+  loadGame(id).then((game) => { loadPictures(game.images).catch(() => {}); if (game.extras && app.screen === 'game' && app.game === id) render(); }, () => {});
 }
 
+let showing = 0; // goes up when a board is asked for, and when somebody leaves instead
 async function show(game, round) {
-  if (game.prepare) {
-    app.dialogs = [{ name: 'wait' }];
-    render();
-    try { await game.prepare(round); } catch (err) { app.dialogs = [{ name: 'note', text: T.g.jigsaw.missing }]; render(); return; }
-    if (app.dialogs.at(-1)?.name !== 'wait') return; // left in the meantime
-  }
+  const mine = ++showing;
+  const waiting = setTimeout(() => { if (mine === showing) { app.dialogs = [{ name: 'wait' }]; render(); } }, 150);
+  try {
+    await Promise.all([game.prepare?.(round), loadPictures(game.images)]);
+  } catch (err) {
+    if (mine === showing) { app.dialogs = [{ name: 'note', text: T.g.jigsaw.missing }]; render(); }
+    return;
+  } finally { clearTimeout(waiting); }
+  if (mine !== showing) return; // left in the meantime
   app.play?.destroy();
   app.game = game.id;
   app.play = createPlay({

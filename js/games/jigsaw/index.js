@@ -1,3 +1,4 @@
+import { pictures } from '../../shell/pictures.js';
 import { T } from '../../text.js';
 import { h } from '../../shell/dom.js';
 import { icon, seal } from '../../shell/icons.js';
@@ -13,7 +14,6 @@ import { mount } from './view.js';
 const t = T.g.jigsaw;
 let image = null; // the picture of the round being played
 let example = null; // the one in how to play
-const materials = {}; // what the frame and the tray are made of
 
 async function fetchPicture(src) {
   const picture = new Image();
@@ -21,11 +21,8 @@ async function fetchPicture(src) {
   await picture.decode();
   return picture;
 }
-async function prepareMaterials() {
-  await Promise.all(['brass', 'mahogany', 'felt'].map(async (name) => { materials[name] ??= await fetchPicture(`images/${name}.webp`); }));
-}
 async function prepareDemo() {
-  [example] = await Promise.all([example || fetchPicture(small('harbour')), prepareMaterials()]);
+  example ||= await fetchPicture(small('harbour'));
 }
 const ready = readPhotos();
 
@@ -33,7 +30,7 @@ export const srcOf = (picture, size = large) => (isOwn(picture) ? ownPhotos().fi
 
 async function prepare({ seed }) {
   await ready;
-  [image] = await Promise.all([fetchPicture(srcOf(pictureIn(seed)) || 'missing'), prepareMaterials()]);
+  image = await fetchPicture(srcOf(pictureIn(seed)) || 'missing');
 }
 
 /** The chosen picture, or one that hasn't been finished on this level. */
@@ -79,6 +76,7 @@ function album(app) {
 export default {
   id: 'jigsaw',
   makerVersion: 1,
+  images: ['brass', 'mahogany', 'felt'],
   demo: { ...demo, image: () => example },
   create,
   reduce,
@@ -97,7 +95,7 @@ export default {
   done: (s) => t.done(s.pieces.length),
   title: T.result.picture,
   soundFor: (before, after, move) => (after.done > before.done ? 'snap' : move.type === 'ghost' ? 'tap' : 'card'),
-  mount: (root, ctx) => mount(root, { ...ctx, image: ctx.image || image, materials }),
+  mount: (root, ctx) => mount(root, { ...ctx, image: ctx.image || image, materials: pictures }),
 
   /** On the game's page: which picture comes next, and the way into the album. */
   extras: (app) => {

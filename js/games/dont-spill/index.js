@@ -7,6 +7,7 @@ const t = T.g.spill;
 export default {
   id: 'spill',
   makerVersion: 1,
+  images: ['saucers', 'linen', 'silver', 'cup'],
   demo,
   create,
   reduce,

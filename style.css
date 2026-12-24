@@ -30,11 +30,14 @@
 [hidden] { display: none !important; }
 html, body { position: fixed; inset: 0; height: 100dvh; margin: 0; overflow: hidden; overscroll-behavior: none; }
 /* The table top, with the light of the window or the lamp on it. */
-body { color: var(--on-table); font: 1rem/1.42 system-ui, sans-serif; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+body { color: var(--on-table); font: 1rem/1.42 system-ui, sans-serif; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+html { background: var(--back); }
+/* An element of its own: Safari doesn't draw pictures behind a page that is fixed in place. */
+#wood { position: fixed; inset: 0;
   background: radial-gradient(ellipse 90% 70% at 38% 34%, var(--wood-light), transparent 70%), radial-gradient(ellipse 120% 100% at 42% 38%, transparent 35%, var(--wood-shade)), linear-gradient(color-mix(in srgb, var(--wood-shade) 45%, transparent) 0 0), url(images/table.webp) 0 0 / 1100px, var(--back); }
 /* A ring somebody's cup has left. */
-body::before { content: ''; position: fixed; right: -34px; bottom: 74px; width: 150px; height: 150px; border-radius: 50%; border: 7px solid rgb(35 15 4 / .3); border-right-color: rgb(35 15 4 / .1); box-shadow: inset 0 0 0 2px rgb(35 15 4 / .14), 0 0 0 1px rgb(35 15 4 / .1); transform: rotate(-30deg); filter: blur(.6px); }
-:root[data-table='cloth'] body { background: radial-gradient(ellipse 120% 100% at 42% 38%, transparent 35%, var(--wood-shade)), repeating-linear-gradient(0deg, rgb(150 38 32 / .62) 0 34px, transparent 34px 68px), repeating-linear-gradient(90deg, rgb(150 38 32 / .62) 0 34px, transparent 34px 68px), repeating-linear-gradient(45deg, rgb(255 255 255 / .1) 0 1px, transparent 1px 3px), #9a8a72; }
+#wood::before { content: ''; position: absolute; right: -34px; bottom: 74px; width: 150px; height: 150px; border-radius: 50%; border: 7px solid rgb(35 15 4 / .3); border-right-color: rgb(35 15 4 / .1); box-shadow: inset 0 0 0 2px rgb(35 15 4 / .14), 0 0 0 1px rgb(35 15 4 / .1); transform: rotate(-30deg); filter: blur(.6px); }
+:root[data-table='cloth'] #wood { background: radial-gradient(ellipse 120% 100% at 42% 38%, transparent 35%, var(--wood-shade)), repeating-linear-gradient(0deg, rgb(150 38 32 / .62) 0 34px, transparent 34px 68px), repeating-linear-gradient(90deg, rgb(150 38 32 / .62) 0 34px, transparent 34px 68px), repeating-linear-gradient(45deg, rgb(255 255 255 / .1) 0 1px, transparent 1px 3px), #9a8a72; }
 
 h1, h2, p, ul, ol { margin: 0; padding: 0; }
 h1, h2 { font-family: var(--head); font-weight: 400; line-height: 1.15; }
@@ -191,7 +194,7 @@ textarea { width: 100%; font: inherit; color: var(--ink); background: rgb(255 25
 /* The fine line of brass let into every frame. */
 .board::before { content: ''; position: absolute; inset: calc(var(--edge) * -.6); border: 1.5px solid rgb(243 216 146 / .7); border-radius: 13px; box-shadow: 0 1px 0 rgb(0 0 0 / .45), inset 0 1px 0 rgb(0 0 0 / .45); pointer-events: none; }
 .board button { font: inherit; border: 0; padding: 0; margin: 0; background: none; color: inherit; cursor: pointer; }
-.board button:focus-visible { outline: 3px solid #fff; outline-offset: -3px; box-shadow: none; z-index: 2; }
+.board button:focus-visible { border-radius: 9px; outline: 3px solid #fff; outline-offset: -3px; box-shadow: none; z-index: 2; }
 
 /* Memory: worn cards on green cloth, edged with leather */
 .memory { --most: 120px; --frame: url(images/leather.webp); --under: #35150a; } .memory::before { border-style: dashed; border-color: rgb(240 205 150 / .75); box-shadow: none; }
@@ -199,7 +202,7 @@ textarea { width: 100%; font: inherit; color: var(--ink); background: rgb(255 25
 .turner { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .28s ease-in-out; }
 .open > .turner { transform: rotateY(180deg); }
 .card .back, .card .face { position: absolute; inset: 1px; border-radius: 10%; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 1px 0 #cbb891, 0 3px 5px rgb(0 0 0 / .55); }
-.card .back { background: url(images/card-back.webp) center / 100% 127%; border: 1px solid #cdb68e; }
+.card .back { background: url(images/card-back.webp) center / 102% 102%; }
 .card .face { transform: rotateY(180deg); background: #fbf4e2; padding: 6%; } .card .face i { display: block; width: 100%; height: 100%; border-radius: 7%; background: url(images/cards.webp) 0 0 / 500% 300%; box-shadow: inset 0 0 0 1px rgb(80 50 20 / .4); }
 .found .face { box-shadow: 0 0 0 2px #f3d892, 0 0 12px rgb(255 220 130 / .55); }
 .card:nth-child(3n) .turner { rotate: .8deg; } .card:nth-child(4n + 1) .turner { rotate: -.9deg; }
@@ -208,24 +211,15 @@ textarea { width: 100%; font: inherit; color: var(--ink); background: rgb(255 25
 
 /* Steam Pipes: copper on the riveted front of a coffee machine */
 .pipes { --most: 84px; --edge: 17px; --frame: url(images/brass.webp); --under: #5a3e10; --inside: radial-gradient(ellipse at 35% 22%, #fbf3df, #e8dabb 55%, #c9b68f); }
-.pipes::before { inset: calc(var(--edge) * -1); border: 0; box-shadow: none; --rivet: radial-gradient(circle at 42% 36%, #fff6d0 0 1.2px, #d2a349 2.4px, #6b4a14 4px, transparent 4.6px); background: var(--rivet) 0 0 / 27px var(--edge) round no-repeat, var(--rivet) 0 100% / 27px var(--edge) round no-repeat, var(--rivet) 0 0 / var(--edge) 27px no-repeat round, var(--rivet) 100% 0 / var(--edge) 27px no-repeat round; }
-.pipes .cell { position: relative; overflow: visible; }
+.pipes { --rivet: radial-gradient(circle at 42% 36%, #fff6d0 0 1.2px, #d2a349 2.4px, #6b4a14 4px, transparent 4.6px); }
+.pipes::before { inset: calc(var(--edge) * -1); border: 0; border-radius: 0; box-shadow: none; background: var(--rivet) 0 0 / 27px var(--edge) round no-repeat, var(--rivet) 0 100% / 27px var(--edge) round no-repeat; }
+.pipes::after { content: ''; position: absolute; inset: 6px calc(var(--edge) * -1); background: var(--rivet) 0 0 / var(--edge) 27px no-repeat round, var(--rivet) 100% 0 / var(--edge) 27px no-repeat round; pointer-events: none; }
+.pipes .cell { position: relative; }
 .pipes .cell::before { content: ''; position: absolute; inset: 1.5px; border-radius: 7px; box-shadow: inset 0 1px 2px rgb(80 55 20 / .35), 0 1px 0 rgb(255 255 255 / .55); background: rgb(110 80 35 / .07); }
-.pipes .cell > span, .pipes .cell i:not(.puff), .pipes .cell svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-.pipes .pipe { transform: rotate(var(--turn, 0deg)); transition: transform .18s ease-out; filter: drop-shadow(0 2px 2px rgb(60 35 10 / .45)); }
-.copper { background: url(images/pipes.webp) 0 0 / 500% 100%; } .fitting { background: url(images/fittings.webp) 0 0 / 500% 100%; }
-.pipes .steam { opacity: 0; transition: opacity .2s; } .pipes .steam .glow { stroke: #fff6e4; stroke-width: 19; opacity: .5; } .pipes .steam .puff-line { stroke: #fff; stroke-width: 11; stroke-dasharray: 10 17; }
-.pipes .on .steam { opacity: 1; transition-delay: calc(var(--far) * 25ms); } .pipes .on .puff-line { animation: flow 1.2s linear infinite; }
-.pipes .top { pointer-events: none; filter: drop-shadow(0 2px 2px rgb(40 20 5 / .6)); } .pipes .dial { font: 700 32px system-ui, sans-serif; text-anchor: middle; fill: #33211a; } .pipes .dial.small { font-size: 21px; }
-.pipes .needle { transform-origin: 50px 53px; transform: rotate(var(--needle, -80deg)); transition: transform .5s cubic-bezier(.3, 1.5, .5, 1); } .pipes .ring { stroke: transparent; stroke-width: 6; } .pipes .good .ring { stroke: #35a878; }
-.pipes .open-valve { opacity: 0; } .pipes .valve.open .fitting:not(.open-valve) { opacity: 0; } .pipes .valve.open .open-valve { opacity: 1; } .pipes .valve .top { transition: transform .3s; } .pipes .valve.open .top { transform: scale(.82); } .pipes .wheel .top { transition: transform 1s ease-out; } .pipes .wheel.spin .top { transform: rotate(180deg); }
 .pipes .boiler { cursor: default; }
 .pipes .hinted::before { background: rgb(63 160 115 / .35); box-shadow: 0 0 0 3px #2f8a63; }
-.puffs { pointer-events: none; z-index: 1; } .puff { position: absolute; width: 58%; height: 58%; border-radius: 50%; background: radial-gradient(circle, #fff, rgb(225 232 235 / .85) 35%, rgb(150 165 175 / 0) 70%); animation: puff 1.1s ease-out infinite; }
-.puff.s1 { left: 21%; top: -29%; --y: -45%; } .puff.s2 { left: 71%; top: 21%; --x: 45%; } .puff.s4 { left: 21%; top: 71%; --y: 45%; } .puff.s8 { left: -29%; top: 21%; --x: -45%; }
-.pipes.won .gauge .top { animation: hop .4s ease-in-out 2; }
-@keyframes puff { from { transform: scale(.4); opacity: 1; } to { transform: translate(var(--x, 0), var(--y, 0)) scale(1.35); opacity: 0; } }
-@keyframes flow { to { stroke-dashoffset: -27; } }
+/* The pipes are painted over the buttons, and a little past the edge for the puffs. */
+.pipes canvas { position: absolute; left: calc(var(--pad) - var(--cell) * .3); top: calc(var(--pad) - var(--cell) * .3); width: calc(var(--cell) * (var(--cols) + .6)); height: calc(var(--cell) * (var(--rows) + .6)); pointer-events: none; }
 
 /* Don't Spill: silver covers on a waiter's tray */
 .spill { --most: 62px; --edge: 13px; --frame: url(images/silver.webp); --under: #59605f; --inside: url(images/linen.webp); touch-action: none; border-radius: 26px; }
@@ -236,6 +230,7 @@ textarea { width: 100%; font: inherit; color: var(--ink); background: rgb(255 25
 .spill .n1 { color: #17568a; } .spill .n2 { color: #1d6a3a; } .spill .n3 { color: #b02a17; } .spill .n4 { color: #5b2f83; } .spill .n5 { color: #8a4a00; } .spill .n6 { color: #0d6466; }
 .spill .flag { position: absolute; display: grid; color: #fff; top: 38%; font: 1rem system-ui, sans-serif; } .spill .flag .icon { width: calc(var(--cell) * .34); height: calc(var(--cell) * .34); }
 .spill .hinted::after { content: ''; position: absolute; inset: 0; border: 3px solid #ffe39a; border-radius: 30%; box-shadow: 0 0 10px #ffe39a; animation: beat 1s ease-in-out infinite; } .spill .because { border-radius: 50%; box-shadow: 0 0 0 3px #ffe39a; }
+.spill .over b { color: #7a0f06; } .spill .over .saucer { filter: sepia(.75) saturate(3.4) hue-rotate(-42deg); } .spill .over::after { content: ''; position: absolute; inset: 1%; border: 3px solid #ff8f73; border-radius: 50%; } /* more marks around it than cups */
 .spill .full { width: 92%; position: relative; animation: arrive .4s ease-out; filter: drop-shadow(0 2px 2px rgb(0 0 0 / .5)); }
 .ring { position: absolute; width: calc(var(--s) * 2.1); height: calc(var(--s) * 2.1); margin: calc(var(--s) * -1.05); border: 5px solid #ffe39a; border-radius: 50%; box-shadow: 0 0 0 2px #2e211a, 0 0 14px #ffe39a; pointer-events: none; z-index: 3; }
 @keyframes beat { 50% { transform: scale(1.12); } }
@@ -335,6 +330,7 @@ textarea { width: 100%; font: inherit; color: var(--ink); background: rgb(255 25
   .menu .scroll { justify-content: safe center; padding: 20px 28px; } .menu .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 620px; } .tile { min-height: 92px; padding-left: 16px; column-gap: 14px; } .tile .name { font-size: 1.2rem; }
 }
 @media (min-width: 1000px) and (min-height: 850px) { :root { font-size: 118%; } .memory { --most: 150px; } .pipes { --most: 104px; } .spill { --most: 72px; } .blocks { --most: 112px; } .noughts { --most: 170px; } .four { --most: 104px; } .menu .tile { min-height: 116px; } .menu .tile .emblem { width: 86px; height: 86px; } }
+@media (min-width: 900px) and (max-width: 1180px) and (orientation: landscape) and (min-height: 561px) { .menu .scroll { padding: 16px 16px; } .tile { padding: 9px 10px; column-gap: 9px; } .tile .emblem { width: 52px; height: 52px; } .tile .name { font-size: 1.04rem; } }
 @media (max-width: 350px) { .tile .emblem { width: 46px; height: 46px; } .tile { column-gap: 6px; padding: 9px 9px; } .tile .name { font-size: .96rem; } }
 /* With very large text there's room for one thing beside another only once. */
 @media (max-width: 19em) { .tiles { grid-template-columns: minmax(0, 1fr); } .level { grid-template-columns: 62px 1fr; } .level > .stars { grid-column: 2; } .record p { grid-template-columns: 1fr; } .record p small { text-align: left; } }

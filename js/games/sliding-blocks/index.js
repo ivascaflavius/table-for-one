@@ -20,6 +20,7 @@ export function nextSeed({ level, book, last = null, random = Math.random }) {
 export default {
   id: 'blocks',
   makerVersion: 1,
+  images: ['walnut', 'walnut-down', 'oak', 'oak-down', 'mahogany', 'mahogany-down', 'felt', 'key'],
   demo,
   create,
   reduce,

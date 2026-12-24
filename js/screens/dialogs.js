@@ -2,6 +2,7 @@
 // What opens on top of a screen. Each function returns { title, body, end }:
 // only the body scrolls. The last button of `end` gets the focus.
 
+import { loadPictures } from '../shell/pictures.js';
 import { APP_VERSION } from '../version.js';
 import { LANGUAGES, T, language } from '../text.js';
 import { button, h } from '../shell/dom.js';
@@ -52,7 +53,7 @@ async function shareRound(app, dialog) {
 // moving picture joins them.
 function howBody(id) {
   const stage = h('div', { class: 'stage' });
-  loadGame(id).then(async (game) => { await game.prepareDemo?.(); if (stage.isConnected) stage.replaceChildren(createDemo(game)); }).catch(() => {});
+  loadGame(id).then(async (game) => { await Promise.all([game.prepareDemo?.(), loadPictures(game.images)]); if (stage.isConnected) stage.replaceChildren(createDemo(game)); }).catch(() => {});
   return [stage, h('ol', { class: 'steps' }, T.g[id].how.map((line) => h('li', {}, line)))];
 }
 

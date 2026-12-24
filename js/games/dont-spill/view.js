@@ -5,7 +5,7 @@ import { h, watchSize } from '../../shell/dom.js';
 import { icon } from '../../shell/icons.js';
 import { createTimers } from '../../shell/motion.js';
 import { T } from '../../text.js';
-import { numberAt } from './reason.js';
+import { around, numberAt } from './reason.js';
 
 const HOLD_MS = 330;
 // Where each thing stands in images/saucers.webp.
@@ -92,10 +92,12 @@ export function mount(root, { onMove, tell, state: first }) {
         el.className = `cell ${what}${number ? ` n${number}` : ''}`;
         el.replaceChildren(...{ covered: () => [sprite(0)], marked: () => [sprite(1), h('span', { class: 'flag' }, icon('mark'))], lifted: () => [sprite(2), h('b', {}, number || '')], spilled: () => [sprite(3)] }[what]());
       }
+      const over = number > 0 && around(next, cell).filter((c) => next.marks.includes(c) || next.spilled.includes(c)).length > number;
+      el.classList.toggle('over', over);
       el.classList.toggle('hinted', !!hint?.cells.includes(cell));
       el.classList.toggle('because', !!hint?.because.includes(cell));
       const [x, y] = turned ? [Math.floor(cell / cols), cell % cols] : [cell % cols, Math.floor(cell / cols)];
-      el.setAttribute('aria-label', t.cell(y + 1, x + 1, { covered: t.covered, marked: t.marked, spilled: t.spilled, lifted: number ? t.around(number) : t.empty }[what]));
+      el.setAttribute('aria-label', t.cell(y + 1, x + 1, { covered: t.covered, marked: t.marked, spilled: t.spilled, lifted: number ? [t.around(number), over && t.over].filter(Boolean).join(', ') : t.empty }[what]));
     });
   }
   update(first);

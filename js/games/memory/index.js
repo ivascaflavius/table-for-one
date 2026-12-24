@@ -7,6 +7,7 @@ const t = T.g.memory;
 export default {
   id: 'memory',
   makerVersion: 1,
+  images: ['cards', 'card-back', 'felt', 'leather'],
   demo,
   create,
   reduce,

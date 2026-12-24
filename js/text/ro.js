@@ -106,7 +106,7 @@ export const ro = {
       line: 'Ridică toate farfuriile goale. Lasă ceștile pline acoperite.',
       levels: ['7 × 9, 9 cești pline', '8 × 11, 15 cești pline', '9 × 13, 24 de cești pline'],
       how: ['Numărul arată câte dintre cele opt farfurii din jur ascund o ceașcă plină.', 'Atinge ca să ridici o farfurie. Ține apăsat ca să marchezi una plină.', 'Nu trebuie să ghicești niciodată.'],
-      status: (left) => `Cești pline rămase ${left}`,
+      status: (left) => (left < 0 ? `${left === -1 ? 'Un marcaj' : `${-left} marcaje`} în plus` : `Cești pline rămase ${left}`),
       done: (spills) => (spills ? `Vărsate: ${spills}` : 'Niciun strop vărsat'),
       lift: 'Ridică',
       mark: 'Marchează',
@@ -115,6 +115,7 @@ export const ro = {
       spilled: 'vărsată',
       empty: 'nimic în jur',
       around: (n) => `${n} în jur`,
+      over: 'prea multe marcaje în jur',
       cell: (row, col, what) => `Rândul ${row}, ${col}: ${what}`,
       oops: 'Hopa! Am șters. Continuă pentru o stea.',
       hints: {
@@ -211,7 +212,7 @@ export const ro = {
       hidden: 'cu fața în jos',
       motifs: {
         cat: 'pisică', lamp: 'lampă', plant: 'iederă', gramophone: 'gramofon', machine: 'mașină de cafea', waiter: 'chelnerul', cup: 'ceașcă de cafea', cuckoo: 'ceas cu cuc',
-        tram: 'tramvai', boat: 'barcă de pescuit', turtle: 'țestoasă', fish: 'pește-clovn', lantern: 'felinar', cake: 'turn de choux', armchair: 'fotoliu',
+        tram: 'tramvai', boat: 'barcă cu vâsle', turtle: 'țestoasă', fish: 'pește-clovn', lantern: 'felinar', cake: 'turn de choux', watch: 'ceas de buzunar',
       },
     },
     noughts: {

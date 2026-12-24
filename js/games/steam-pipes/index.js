@@ -8,6 +8,7 @@ const t = T.g.pipes;
 export default {
   id: 'pipes',
   makerVersion: 1,
+  images: ['pipes', 'fittings', 'brass'],
   demo,
   create,
   reduce,
