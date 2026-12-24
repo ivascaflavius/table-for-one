@@ -40,7 +40,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       # `npm test` checks that nothing the app needs is missing from this line.
-      - run: mkdir _site && cp -r index.html style.css manifest.webmanifest sw.js LICENSE js icons fonts pictures _site/
+      - run: mkdir _site && cp -r index.html style.css manifest.webmanifest sw.js LICENSE js icons fonts pictures art _site/
       # Every publish is a new build, so open copies notice the update.
       - run: sed -i "s/const BUILD = 'dev'/const BUILD = '${GITHUB_SHA}'/" _site/sw.js && grep -q "$GITHUB_SHA" _site/sw.js
       - uses: actions/configure-pages@v6

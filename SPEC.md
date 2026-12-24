@@ -1,6 +1,6 @@
 # Table for One: specification
 
-What the game is, how each part works, and why. It's being built in the stages of section 9.
+How the game works and why it's built the way it is. For playing it and running the code, see the [README](README.md).
 
 ## 1. Overview
 
@@ -59,7 +59,7 @@ A finished round earns one to three stars. The best result for each game and lev
 | Sliding Blocks | Solved | Within 1.25 × fewest moves | Fewest possible moves |
 | Small Change | First goal coin | Second goal coin | Third goal coin |
 | Memory | Finished | Within the good target | Within the great target |
-| Tic-Tac-Toe | Won on the deciding throw | Won 2–1 or 1–0 on rounds | Won 2–0 on rounds |
+| Tic-Tac-Toe | Won on the deciding throw | Won on rounds, or with undo | Won 2–0 on rounds, without undo |
 | Four in a Row | Draw | Won, with undo | Won, without undo |
 
 - Using a hint in Steam Pipes or Sliding Blocks limits the round to two stars.
@@ -84,7 +84,7 @@ A finished round earns one to three stars. The best result for each game and lev
 | 7 | Tic-Tac-Toe | Against the waiter | 1 to 2 min | |
 | 8 | Four in a Row | Against the waiter | 3 min | |
 
-All sizes, targets and percentages below are starting values, to be adjusted by playing and by simulation.
+The numbers were checked by simulation and are meant to be adjusted by playing.
 
 ### 3.1 Steam Pipes
 Bring the café's old coffee machine back to life.
@@ -124,7 +124,7 @@ A tray of covered saucers. Some hold a full cup. Find them without lifting one.
 - **Making a board:** place cups from the seed, then run a solver that uses only what a player could see. If it gets stuck, try the next placement from the same seed. The solver uses single numbers, pairs of numbers, then every possible arrangement along the edge, together with the number of cups left. **Mild and Medium only allow the first two.**
 - The seed decides the whole board, starting patch included, so a shared link gives exactly the same one.
 - **Hint:** the solver's easiest next step, with its reason in words.
-- On the smallest phones, Strong's squares are about 33 px. Holding shows an enlarged ring around the chosen saucer before the finger lifts, and sliding away cancels.
+- The tray is laid on its side on a wide screen. On the smallest phones, Strong's saucers are about 30 px. Holding shows an enlarged ring around the chosen saucer before the finger lifts, and sliding away cancels.
 
 ### 3.3 Jigsaw
 Paintings from the café walls, cut into real jigsaw shapes.
@@ -146,7 +146,7 @@ Paintings from the café walls, cut into real jigsaw shapes.
 **The paintings**
 - Twelve, made with an AI image generator in one style, ink and watercolour: towns, landscapes and close-ups with detail in every corner. About says how they were made. They're shown in an album, and finished ones get a stamp for each level.
 - Cropped to 3:4, 1200 × 1600 px, WebP, under 300 KB each, with a small copy for the album. `tools/prepare-pictures.py` does this and drops all hidden data, which a test checks.
-- The small copies are part of the first download. The large ones load quietly afterwards, so all of them work offline.
+- The small copies are part of the first download. The large ones load quietly once the jigsaw has been opened or the game installed, unless the connection saves data. Then all of them work offline.
 - To add one: run the tool, then add its name to `album.js` and to both text files.
 
 **Your own photo**
@@ -164,7 +164,7 @@ The key is stuck in a crowded drawer. Clear its way out.
 |---|---|---|
 | Mild | 5 to 10 | 60 |
 | Medium | 12 to 20 | 60 |
-| Strong | 22 or more | 60 |
+| Strong | 22 to 40 | 60 |
 
 - **Where the drawers come from:** hard ones are too rare to find while someone waits. `tools/make-drawers.js` searches ahead of time and writes a small data file. All of them are found by this tool, never copied from another game or book. Tests solve each one again and check its number.
 - Solved drawers are ticked off. A new round takes the next unsolved one, and the list lets you pick any.
@@ -188,10 +188,11 @@ Slide the coins together, and keep a few for a rainy day.
 
 | Level | Tray | Goal coins for ★ / ★★ / ★★★ |
 |---|---|---|
-| Mild | 5 × 5 | 256 / 512 / 1024 |
+| Mild | 5 × 5 | 128 / 256 / 512 |
 | Medium | 4 × 4 | 128 / 256 / 512 |
-| Strong | 4 × 4, no tip jar | 256 / 512 / 1024 |
+| Strong | 4 × 4, no tip jar | 128 / 256 / 512 |
 
+- **Why these goals:** a simple simulated player always reaches all three on Mild. On Medium it nearly always reaches the first and about one time in eight the third; on Strong it misses the first about one time in five. 1024 would take over a thousand swipes.
 - A new coin depends only on the seed, the number of the swipe and the free squares. Undoing and swiping the same way brings the same coin, so undo can't be used to fish for luck.
 - Coins differ in size, edge and engraving as well as colour, and always show their value. They belong to no real currency. The colours, sounds and wording are our own, not those of 2048.
 
@@ -216,7 +217,7 @@ Best of three against the waiter.
 - **Rock Paper Scissors decides who starts the first round.** Then the loser of a round starts the next. After a drawn round, whoever didn't start it does.
 - First to win two rounds wins. After three rounds, whoever has won more wins.
 - **Level after three rounds:** one more throw of Rock Paper Scissors decides it.
-- **Levels:** Mild often plays at random. Medium sees wins and threats. Strong plays perfectly except for about one move in eight, because a perfect opponent could never be beaten.
+- **Levels:** Mild often plays at random. Medium sees wins and threats. Strong plays perfectly except for about one move in eight, because a perfect opponent could never be beaten. Against himself he wins about half.
 
 ### 3.8 Four in a Row
 - 7 columns by 6 rows. Discs fall to the lowest free space, and four in a line in any direction wins. A full board is a draw.
@@ -301,7 +302,7 @@ Stars add things to the room, and they stay.
 ### 5.3 Sharing a round
 - On the result, after Play again: one line of text and a link to **the same board**. "I freed the key in 14 moves, the fewest possible. Your turn:"
 - The link holds the game, level, seed and result, such as `?g=pipes&l=2&s=k3f9x2&v=1&r=18`. It holds nothing about the player.
-- `v` is the version of that game's board maker. If the maker has changed since, the link says the board is no longer available and offers a new one.
+- `v` is the version of that game's board maker. If the maker has changed since, the game says the board is no longer available and offers a new one.
 - Everything in a link is checked before use, and removed from the address afterwards. A bad link opens the menu.
 - The versus games and jigsaws of your own photos can't be shared.
 
@@ -316,7 +317,7 @@ Stars add things to the room, and they stay.
 7. **Today's table** with its calendar
 8. **Records,** with the backup
 9. **How to play:** an animation of a few seconds and at most three short lines for each game. Shown before the first round of each game, then from the pause menu
-10. **Settings:** language, theme, effects, music, Rock Paper Scissors on or off, how-to-play cards, your photos, install
+10. **Settings:** language, theme, effects, music, Rock Paper Scissors on or off, how-to-play cards, install, and the table top and tunes once they've arrived
 11. **About:** the author, Dozen Duels, privacy, credits, license, version
 
 On every screen and dialog with more than fits, the title and the buttons stay in place and only the middle scrolls.
@@ -327,7 +328,7 @@ On every screen and dialog with more than fits, the title and the buttons stay i
 - Plain HTML, CSS and JavaScript modules. No framework, no build step and no outside code.
 - `node --test` for tests, and GitHub Actions to publish.
 - Installable, with a service worker for offline play.
-- It starts from the starter project of the responsive-webapp skill, and takes from Dozen Duels, adapted to one player: the rules and computer players of Tic-Tac-Toe and Four in a Row, `search.js`, `throw.js`, `rng.js`, and the ideas behind `demo.js` and `backup.js`. Both projects are Flavius's, under the MIT license.
+- It starts from the starter project of the responsive-webapp skill, and takes from Dozen Duels, adapted to one player: the rules and computer players of Tic-Tac-Toe and Four in a Row, Rock Paper Scissors, and the idea behind `demo.js`. Both projects are Flavius's, under the MIT license.
 
 ### 7.2 Layout
 
@@ -346,19 +347,24 @@ js/
     stars.js         results into stars, and what's in the café
     records.js  daily.js  share.js  backup.js
     save.js          settings and unfinished rounds
-    photos-store.js  the player's own photos
     cafe.js          the room, the weather, the cat
     waiter.js        his drawing and his lines
-    search.js  throw.js  rng.js
-    navigation.js  updates.js  errors.js
-    audio.js  music.js  touch.js  demo.js  dom.js
+    versus.js  throw.js  throw-view.js   what both games against him share
+    marble.js  icons.js  dom.js  motion.js
+    profile.js  rng.js  settings.js
+    navigation.js  updates.js  phone.js  errors.js
+    audio.js  demo.js
+  screens/           play.js, the other screens, dialogs
   games/
     index.js         the list of all games
     steam-pipes/     index.js  rules.js  make.js  view.js  demo.js
+    dont-spill/      ...  reason.js
+    jigsaw/          ...  album.js  cut.js  photos.js
     sliding-blocks/  ...  drawers.js
     four-in-a-row/   ...  ai.js
 tools/
   make-drawers.js    finds the drawers for Sliding Blocks
+  list-files.js      updates the offline list in sw.js
   prepare-pictures.py  crops and scales pictures, and removes hidden data
 tests/
 ```
@@ -369,27 +375,30 @@ The shell never contains rules for a particular game, and a game never touches s
 
 ```js
 export default {
-  id: 'steam-pipes',
+  id: 'pipes',
   makerVersion: 1,            // goes up when the same seed would give a different board
+  demo,                       // { create(), moves }: how to play, as legal moves
 
   // Pure: no DOM, no clock, no Math.random()
   create({ level, seed, options }),   // -> state
-  isValidState(state),        // for saved rounds
-  canPlay(state, move),
-  reduce(state, move),        // -> new state; illegal moves change nothing
-  result(state),              // null | { won, stars, count, detail }
-  hint(state),                // optional; -> { move, reason }
-  canUndo,                    // true, false or a function of the state
+  reduce(state, move),        // -> new state; the same one if the move isn't allowed
+  result(state, { hints, undone, ms }),   // null | { stars, best, count, outcome }
+  hint(state),                // optional; -> { move, cells }
+  canUndo,                    // undoTo(moves, state) if it's more than one move
+  isValidSeed(seed, level),   // optional; also nextSeed and dailySeed
+  compact(moves),             // optional; keeps a saved round short
 
   // Against the waiter only
-  chooseMove(state, level, random),
+  waiterReady(state), waiterPause(state), waiterMove(state, round),
 
   // Screen
-  mount(root, { onMove, playSound, settings }),   // -> { update(state), destroy(), finish?() -> ms }
+  status(state), done(state), title, soundFor(before, after, move), sayFor(before, after, move),
+  mount(root, { state, onMove, tell, say, ask }),   // -> { update(state), spot(move), tools, finish() -> ms, destroy() }
 };
 ```
 
-- A round is saved as its level, seed and list of moves, and replayed to restore it. The jigsaw saves where its pieces lie.
+- A round is saved as its level, seed and list of moves, and replayed to restore it. The jigsaw keeps only the last move of each piece.
+- `shell/round.js` knows how to play, undo and check any round. `screens/play.js` is the frame around every board.
 - A separate random generator for each thing chance decides, all made from the seed.
 - Making a board takes at most 300 ms on a mid-range phone. If a maker can't promise that, it runs in a worker, or its boards are prepared ahead of time.
 
@@ -449,23 +458,11 @@ For the boards, over at least 500 seeds for each level:
 
 For the waiter, a few hundred simulated games: Strong beats Medium, Medium beats Mild, and Strong can be beaten.
 
-For the rest: every phrase exists in both languages, pictures carry no hidden data, every file is in `sw.js`, and links are checked safely. Browser tests cover starting a round, leaving and continuing it, Back, both themes, and 320 px wide.
+For the rest: every phrase exists in both languages, pictures carry no hidden data, every file is in `sw.js`, and links are checked safely. What only shows in a browser is checked by hand before a release: every screen from 320 × 568 to 2560 × 1080, both languages and themes, playing by touch, mouse and keys, Back, and offline.
 
-## 9. Build order
-
-Each stage is published and playable by itself. This section goes once everything is built.
-
-1. **The table:** shell, menu, game page, levels, stars, saving, both languages, both themes, pipeline. With **Memory** and **Steam Pipes**.
-2. **Quiet logic:** **Don't Spill** and **Sliding Blocks**, with undo and hints.
-3. **Hands on:** **Small Change** and **Jigsaw**, with the album and your own photos.
-4. **The waiter:** Rock Paper Scissors, **Tic-Tac-Toe** and **Four in a Row**.
-5. **The café:** what the stars bring, the weather, the cat, music.
-6. **Coming back:** Today's table, sharing, records with backup, how-to-play demos.
-7. **Finish:** balance by simulation, accessibility, cover, README, clean-up.
-
-## 10. Ideas for later
+## 9. Ideas for later
 
 - **Three courses:** a starter, a main and a dessert, three short rounds in a row
 - Vanishing Tic-Tac-Toe and Pop Out Four in a Row, from Dozen Duels
 - More puzzles: peg solitaire, lights out, nonograms
-- More photo albums, one for each trip
+- More albums of paintings

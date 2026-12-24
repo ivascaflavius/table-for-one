@@ -104,7 +104,7 @@ export function mount(root, { onMove, tell, ask, state: first }) {
     board.classList.toggle('picking', !!picking);
     for (const [id, el] of shown) { const coin = state.coins.find((c) => c.id === id); el.classList.toggle('chosen', !!coin && coin.cell === chosen); el.classList.toggle('cursor', !!picking && !!coin && coin.cell === cursor && document.activeElement === board); }
     const reached = goalsReached(state);
-    goals.replaceChildren(...state.goals.map((goal, i) => h('span', { class: `goal${i < reached ? ' done' : ''}` }, face(goal), i < reached && icon('tick'))), state.helps && jar);
+    goals.replaceChildren(...state.goals.map((goal, i) => h('span', { class: `goal${i < reached ? ' done' : ''}` }, face(goal), i < reached && icon('tick'))), ...(state.helps ? [jar] : []));
     finish.hidden = !reached && !isStuck(state);
   }
 

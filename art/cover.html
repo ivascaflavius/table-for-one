@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- The cover, made from the game's own drawings. Open it from a local server at 1280 by 640 and take a picture. -->
+<html lang="en" data-theme="light">
+<meta charset="utf-8">
+<title>Cover</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+  body { width: 1280px; height: 640px; }
+  .cafe { position: relative; height: 470px; }
+  .cafe .scene { width: 1044px; }
+  .line { position: relative; display: flex; justify-content: center; gap: 22px; padding-top: 22px; }
+  .line .emblem { width: 88px; height: 88px; padding: 13px; background: var(--panel); border: 3px solid var(--brass); border-radius: 50%; box-shadow: 0 4px 10px var(--shadow); }
+  *, *::before { animation: none !important; }
+  .flake { transform: translateY(120px); }
+</style>
+<body>
+<script type="module">
+  import { marble } from '../js/shell/marble.js';
+  import { cafe } from '../js/shell/cafe.js';
+  import { emblem } from '../js/shell/icons.js';
+  import { GAMES } from '../js/shell/records.js';
+  import { h } from '../js/shell/dom.js';
+  document.body.append(marble(), h('div', { class: 'cafe' }, cafe({ stars: 72, day: '2026-06-04' })), h('div', { class: 'line' }, GAMES.map(emblem)));
+</script>
+</body>
+</html>
