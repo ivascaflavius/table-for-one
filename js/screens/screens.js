@@ -55,7 +55,7 @@ export const screens = {
         button([icon('star'), next ? T.cafe.next(next.at - total, T.cafe.things[next.id]) : T.cafe.all], () => app.open('cafe'), 'quiet chip')),
       h('nav', { class: 'row foot' },
         // Only here, so an update never interrupts anything.
-        Updates.updateReady() && button(T.update, async () => { if (!await Updates.switchToUpdate()) app.open('note', { title: T.update, text: T.otherTab }); }),
+        Updates.updateReady() && button([icon('again'), T.update], async () => { if (!await Updates.switchToUpdate()) app.open('note', { title: T.update, text: T.otherTab }); }),
         button([icon('book'), T.records], () => app.go('records'), 'quiet'),
         button([icon('gear'), T.settings], () => app.open('settings'), 'quiet'),
         button([icon('info'), T.about], () => app.open('about'), 'quiet')),
@@ -80,9 +80,9 @@ export const screens = {
             cupIcon(n), h('span', { class: 'what' }, h('b', {}, T.levels[n]), h('small', {}, t.levels[n]), h('small', { class: 'best' }, bestText(id, line))), stars(line.stars), h('span', { class: 'hidden' }, T.stars(line.stars)));
         })),
         ready[id]?.extras?.(app, level),
-        button(T.how, () => app.open('how', { id }), 'quiet')),
+        button([icon('book'), T.how], () => app.open('how', { id }), 'quiet')),
       h('div', { class: 'row foot' },
-        open ? [button(T.newRound, start, 'quiet'), button([icon('play'), T.carryOn, h('small', {}, T.levels[open.level])], () => app.continueRound(id))] : button([icon('play'), T.play], start, 'big')),
+        open ? [button([icon('again'), T.newRound], start, 'quiet'), button([icon('play'), T.carryOn, h('small', {}, T.levels[open.level])], () => app.continueRound(id))] : button([icon('play'), T.play], start, 'big')),
     ];
   },
 
@@ -110,7 +110,7 @@ export const screens = {
               const got = days[d] ?? null;
               return h('span', { class: `day${got !== null ? ' done' : ''}${d === day ? ' now' : ''}`, role: 'img', 'aria-label': T.today.day(Number(d.slice(8)), got) }, Number(d.slice(8)), got !== null && h('i', {}, '★'.repeat(got) || '·'));
             }))),
-        other && button(T.today.other, () => app.startToday(other), 'quiet')),
+        other && button([icon('swap'), T.today.other], () => app.startToday(other), 'quiet')),
       h('div', { class: 'row foot' }, button([icon('play'), day in days ? T.today.again : T.today.play], () => app.startToday(id), 'big')),
     ];
   },
@@ -124,7 +124,7 @@ export const screens = {
         LIST.map(({ id }) => h('section', { class: 'record' }, emblem(id), h('div', {}, h('h2', {}, T.g[id].name),
           LEVELS.map((n) => { const line = lineOf(book, id, n); return h('p', {}, h('b', {}, T.levels[n]), stars(line.stars), h('small', {}, bestText(id, line))); })))),
         h('p', { class: 'soft' }, T.recordsPage.note)),
-      h('div', { class: 'row foot' }, button(T.recordsPage.backup, () => app.open('backup'), 'quiet')),
+      h('div', { class: 'row foot' }, button([icon('save'), T.recordsPage.backup], () => app.open('backup'), 'quiet')),
     ];
   },
 };

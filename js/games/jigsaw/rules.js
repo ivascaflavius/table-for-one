@@ -35,6 +35,12 @@ export function create({ level, seed }) {
 
 export const homeOf = (s, piece) => ({ x: (piece % s.cols) + 0.5, y: Math.floor(piece / s.cols) + 0.5 });
 
+/** Whether a piece let go here would click into place. */
+export function fits(s, piece, { x, y, turn }) {
+  const home = homeOf(s, piece);
+  return !turn && Math.abs(x - home.x) < NEAR && Math.abs(y - home.y) < NEAR;
+}
+
 export function reduce(s, move) {
   const { type, piece } = move || {};
   if (type === 'ghost') return s.ghost ? s : { ...s, ghost: true };
@@ -46,7 +52,7 @@ export function reduce(s, move) {
   if (!Number.isInteger(turn) || turn < 0 || turn > 3 || (turn && !s.turned)) return s;
   if (type === 'tray') return set({ at: null, turn });
   if (type !== 'put' || !Number.isFinite(x) || !Number.isFinite(y) || x < 0 || y < 0 || x > s.cols || y > s.rows) return s;
-  if (!turn && Math.abs(x - home.x) < NEAR && Math.abs(y - home.y) < NEAR) return set({ at: home, turn: 0, placed: true });
+  if (fits(s, piece, move)) return set({ at: home, turn: 0, placed: true });
   return set({ at: { x, y }, turn });
 }
 

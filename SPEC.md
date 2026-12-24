@@ -130,6 +130,7 @@ A tray of covered saucers. Some hold a full cup. Find them without lifting one.
 Paintings from the café walls, cut into real jigsaw shapes.
 
 - Pieces wait in a tray. **Drag** one onto the table and it clicks in when it's near its place. Anywhere else, it stays where it's dropped. **Tapping** a piece, then a place, works too.
+- The piece being dragged is a layer of its own, so nothing else is painted while it moves. Its place lights up once it's close enough to click in.
 - The tray scrolls sideways. A piece is only picked up when the finger moves towards the board, so scrolling never grabs one by accident. An **Edges only** button filters it.
 - The finished picture is always a tap away. The **ghost picture** shows it faintly on the board, and costs the third star.
 
@@ -167,7 +168,7 @@ The key is stuck in a crowded drawer. Clear its way out.
 | Strong | 22 to 40 | 60 |
 
 - **Where the drawers come from:** hard ones are too rare to find while someone waits. `tools/make-drawers.js` searches ahead of time and writes a small data file. All of them are found by this tool, never copied from another game or book. Tests solve each one again and check its number.
-- Solved drawers are ticked off. A new round takes the next unsolved one, and the list lets you pick any.
+- A new round always brings the next unsolved drawer, so it plays like the games that make their boards as they go. Solved ones are kept in a list, to play again.
 - **Hint:** works out the shortest way from the current position and shows its next move.
 
 ### 3.5 Small Change
@@ -222,7 +223,7 @@ Best of three against the waiter.
 ### 3.8 Four in a Row
 - 7 columns by 6 rows. Discs fall to the lowest free space, and four in a line in any direction wins. A full board is a draw.
 - **Rock Paper Scissors decides who starts**, since starting is a real advantage. In a rematch the loser starts. After a draw, whoever didn't start does.
-- **Touch:** tap or drag over a column to preview, release to drop.
+- **Touch:** a quick tap just drops. Holding or dragging shows the column first, and releasing drops.
 - **Levels:** look-ahead search, deeper at higher levels.
 
 ### 3.9 Rock Paper Scissors
@@ -257,26 +258,26 @@ Games go by the names above. "Don't Spill" was called Tripwire while planning, b
 ## 4. The café
 
 ### 4.1 Look
-- **A storybook café:** drawn in ink and warm watercolour, with real depth and light. Never flat shapes in plain colours.
-- **The table:** dark walnut planks, seen from above, with nail holes and the ring of somebody's cup. Everything lies on it.
+- **A storybook café:** drawn in ink and warm watercolour. Everything on the screen follows the paintings: a dark ink outline that wanders a little, matt colour, light from the top left. Never glossy gradients, perfect corners or a system font on a button.
+- **The table:** dark walnut planks, seen from above, with nails and the ring of somebody's cup. Everything lies on it.
 - **The room:** on the menu you look across the table to the window. In a game only the table is left, so the board stands out. On a wide screen the café fills the left half and the menu lies on the table beside it.
-- **Everything is made of something,** and its light comes from the top left. Forward buttons are green enamel with a brass rim, the others are mahogany plaques, counts are engraved on brass. Tiles and dialogs are thick paper with a gilded line.
+- **Menus are the café's menu card:** old paper with an inked edge, where each thing you can do is a line with an icon, like a dish. The way forward is a painted green sign, other buttons are paper labels, and counts stand on a brass plate. Every item has an icon.
 - **Each game is its own object:**
 
 | Game | Made of |
 |---|---|
-| Steam Pipes | Copper pipes on cream enamel, in a riveted brass frame: the front of the coffee machine |
-| Don't Spill | Silver covers and porcelain on a waiter's tray, on wine-red damask |
+| Steam Pipes | Copper pipes and brass fittings on cream enamel, in a riveted brass frame: the front of the coffee machine |
+| Don't Spill | Silver covers and porcelain on a beaded silver tray, on red damask |
 | Jigsaw | A gilded picture frame, with the loose pieces in a mahogany box |
-| Sliding Blocks | A walnut drawer with finger joints, felt and a brass handle; blocks of oak, walnut and mahogany |
-| Small Change | Embossed coins in a stitched leather tray, and a glass jar that fills with tips |
-| Memory | Playing cards on green felt, edged with leather |
-| Tic-Tac-Toe | Chalk on the café's slate |
-| Four in a Row | Glass discs behind green enamel, in a heavy brass stand |
+| Sliding Blocks | A dovetailed walnut drawer with felt and a brass handle; blocks of oak, mahogany and walnut |
+| Small Change | Coins in a leather tray framed in mahogany, and a glass jar that fills with tips |
+| Memory | Worn, yellowed cards on green felt, edged with stitched leather |
+| Tic-Tac-Toe | Chalk on slate, in a mahogany frame |
+| Four in a Row | Ruby and amber glass behind green enamel, in a gilded stand |
 
-- **By day,** the light theme: morning in the street, paper. **In the evening,** the dark one: blue dusk, lamplight, and dark leather instead of paper.
+- **By day,** the light theme: morning in the street, pale paper. **In the evening,** the dark one: blue dusk, lamplight, and the same paper in a warmer, darker light.
 - **Weather** at the window is chosen each day by the date: sun, clouds, rain or snow. It's decoration only.
-- **Pictures:** the café, the waiter, the jigsaw paintings and what arrives in the room were made with an AI image generator. The textures and pieces are drawn in code and saved as small WebP files, so a phone doesn't have to work them out. `tools/art/` makes them all.
+- **Pictures:** made with an AI image generator, all in one style. `tools/art/` cuts them out, calms them down where text goes on top, adds the numbers to the coins, and saves them small. Chalk, borders, icons and the backs of the cards are drawn in code.
 - **Motion:** pieces have a little weight. Most animations last under 400 ms and never hold up the next move. With reduced motion on, they become fades, and steam and weather stand still.
 - It must not look like Dozen Duels: a dark table with metal, leather and enamel here, pale pine there.
 
@@ -323,7 +324,7 @@ Stars add things to the room, and they stay.
 ## 6. Screens
 
 1. **Menu:** the café, eight tiles with stars, Today's table, Records, Settings, About
-2. **Game page:** level, stars, best result, Continue or Play, and the album or drawer list where there is one
+2. **Game page:** level, stars, best result, Continue or Play, and the album or the solved drawers where there are any
 3. **Rock Paper Scissors,** before the versus games
 4. **The game:** its name, level and count on top, the board in the middle, Undo, Hint and Pause within thumb reach
 5. **Paused:** Resume, How to play, Start again, Settings, Main menu

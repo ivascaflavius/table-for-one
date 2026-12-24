@@ -98,7 +98,7 @@ export function mount(root, { onMove, state: first }) {
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     ctx.beginPath();
     for (const { at, start, end } of paths) for (let i = 0; i <= 10; i++) { const [x, y] = at(start + ((end - start) * i) / 10); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); }
-    ctx.lineCap = 'butt'; ctx.strokeStyle = 'rgb(255 250 238 / .62)'; ctx.lineWidth = 25; ctx.stroke();
+    ctx.lineCap = 'butt'; ctx.strokeStyle = 'rgb(255 250 238 / .62)'; ctx.lineWidth = 17; ctx.stroke();
     ctx.lineCap = 'round';
     ctx.beginPath();
     const phase = still ? 0.5 : (now / 750) % 1;
@@ -110,9 +110,9 @@ export function mount(root, { onMove, state: first }) {
       const [bx, by] = at(Math.min(end, k + 0.02));
       const way = Math.atan2(by - ay, bx - ax);
       const point = (along, across) => [x + Math.cos(way) * along - Math.sin(way) * across, y + Math.sin(way) * along + Math.cos(way) * across];
-      ctx.moveTo(...point(-4, -7)); ctx.lineTo(...point(4, 0)); ctx.lineTo(...point(-4, 7));
+      ctx.moveTo(...point(-3.5, -5.5)); ctx.lineTo(...point(3.5, 0)); ctx.lineTo(...point(-3.5, 5.5));
     }
-    ctx.strokeStyle = '#a3421c'; ctx.lineWidth = 5; ctx.stroke();
+    ctx.strokeStyle = '#a3421c'; ctx.lineWidth = 4.2; ctx.stroke();
     ctx.globalAlpha = 1;
   }
 
@@ -159,16 +159,19 @@ export function mount(root, { onMove, state: first }) {
       if (piece.kind === 'pipe' && !piece.valve && !piece.wheel) return;
       const on = one.key !== '' && steaming(one) > 0;
       inSquare(cell, () => {
-        if (piece.kind === 'boiler') { fitting(BOILER); text(first.pressure, 61, 32); } else if (piece.kind === 'gauge') {
+        if (piece.kind === 'boiler') { fitting(BOILER); text(first.pressure, 60.5, 29); } else if (piece.kind === 'gauge') {
           one.needle += ((on ? one.aim : -80) - one.needle) * follow;
           const hop = wonAt && !still ? Math.abs(Math.sin(Math.min(2, (now - wonAt) / 400) * Math.PI)) * 0.1 : 0;
           ctx.translate(50, 50); ctx.scale(1 + hop, 1 + hop); ctx.translate(-50, -50);
           fitting(DIAL);
-          if (one.good && on) { ctx.strokeStyle = '#35a878'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(50, 50, 38.5, 0, 7); ctx.stroke(); }
-          text(piece.need, 80, 21);
-          ctx.translate(50, 53); ctx.rotate((one.needle * Math.PI) / 180);
-          ctx.strokeStyle = '#8f1d12'; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0, 4); ctx.lineTo(0, -26); ctx.stroke();
-          ctx.fillStyle = '#3a281f'; ctx.beginPath(); ctx.arc(0, 0, 6, 0, 7); ctx.fill();
+          // Red as far as it isn't enough, green from there on.
+          ctx.lineWidth = 3.4;
+          for (const [from, to, tone] of [[-128, 3, '#b2452f'], [6, 128, '#2f7d58']]) { ctx.strokeStyle = tone; ctx.beginPath(); ctx.arc(50, 50, 21, ((from - 90) * Math.PI) / 180, ((to - 90) * Math.PI) / 180); ctx.stroke(); }
+          if (one.good && on) { ctx.strokeStyle = '#2f9a6b'; ctx.lineWidth = 7; ctx.beginPath(); ctx.arc(50, 50, 36, 0, 7); ctx.stroke(); }
+          text(piece.need, 74, 19);
+          ctx.translate(50, 50); ctx.rotate((one.needle * Math.PI) / 180);
+          ctx.strokeStyle = '#8f1d12'; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0, 4); ctx.lineTo(0, -22); ctx.stroke();
+          ctx.fillStyle = '#3a281f'; ctx.beginPath(); ctx.arc(0, 0, 4.6, 0, 7); ctx.fill();
         } else if (piece.valve) {
           const scale = one.open ? 0.82 : 1;
           fitting(one.open ? VALVE_OPEN : VALVE, scale);
@@ -177,6 +180,7 @@ export function mount(root, { onMove, state: first }) {
         } else {
           one.spin += ((one.spins ? Math.PI : 0) - one.spin) * follow * 0.5;
           fitting(WHEEL, 1, one.spin);
+          ctx.translate(50, 50); ctx.scale(0.72, 0.72); ctx.translate(-50, -50);
           mark(piece.wheel);
         }
       });

@@ -20,7 +20,7 @@ export function nextSeed({ level, book, last = null, random = Math.random }) {
 export default {
   id: 'blocks',
   makerVersion: 1,
-  images: ['walnut', 'walnut-down', 'oak', 'oak-down', 'mahogany', 'mahogany-down', 'felt', 'key'],
+  images: ['frame-walnut', 'blocks', 'blocks-down', 'felt', 'key', 'handle'],
   demo,
   create,
   reduce,
@@ -37,13 +37,13 @@ export default {
   soundFor: () => 'slide',
   mount,
 
-  /** The list of drawers on the game's page. */
-  extras: (app, level) => button(t.choose, () => app.open('list', {
-    title: t.choose,
-    items: () => h('div', { class: 'drawers' }, DRAWERS[level].map(([fewest], i) => {
-      const done = (getBook().drawers[level] || []).includes(i);
-      return h('button', { type: 'button', class: `drawer${done ? ' done' : ''}`, 'aria-label': [t.drawer(i + 1), T.best.blocks && t.status(0, fewest).split(' · ')[1], done && t.solved].filter(Boolean).join(', '), onclick: () => { app.close(); app.startRound('blocks', { level, seed: String(i) }); } },
-        h('b', {}, i + 1), done ? icon('tick') : h('small', {}, fewest));
-    })),
-  }), 'quiet'),
+  /** On the game's page: the drawers that are solved, to play again. New rounds bring the next one by themselves. */
+  extras: (app, level) => {
+    const solved = [...(getBook().drawers[level] || [])].sort((a, b) => a - b);
+    return solved.length > 0 && button([icon('tick'), t.solvedOnes(solved.length, DRAWERS[level].length)], () => app.open('list', {
+      title: t.again,
+      items: () => h('div', { class: 'drawers' }, solved.map((i) => h('button', { type: 'button', class: 'drawer', 'aria-label': `${t.drawer(i + 1)}, ${t.fewest(DRAWERS[level][i][0])}`, onclick: () => { app.close(); app.startRound('blocks', { level, seed: String(i) }); } },
+        h('b', {}, i + 1), h('small', {}, DRAWERS[level][i][0])))),
+    }), 'quiet');
+  },
 };

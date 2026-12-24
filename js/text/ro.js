@@ -174,8 +174,9 @@ export const ro = {
       block: (n) => `Blocul ${n}`,
       at: (row, col, along) => `${along ? 'pe orizontală' : 'pe verticală'}, rândul ${row}, coloana ${col}`,
       drawer: (n) => `Sertarul ${n}`,
-      choose: 'Alege un sertar',
-      solved: 'rezolvat',
+      solvedOnes: (n, all) => `Sertare rezolvate: ${n} din ${all}`,
+      again: 'Joacă din nou unul',
+      fewest: (n) => `minimul ${moves(n)}`,
     },
     change: {
       name: 'Mărunțiș',
@@ -318,7 +319,7 @@ export const ro = {
     bad: 'Asta nu e o copie din acest joc.',
   },
   aboutPage: {
-    author: 'O idee de Flavius Ivașca, dezvoltată și construită cu ajutorul AI. Și cafeneaua, chelnerul și tablourile sunt generate cu AI.',
+    author: 'O idee de Flavius Ivașca, dezvoltată și construită cu ajutorul AI. Și imaginile sunt generate cu AI.',
     profile: 'Flavius pe GitHub',
     source: 'Codul sursă',
     duels: 'Sunteți doi? Jucați Dozen Duels',

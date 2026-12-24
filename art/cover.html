@@ -20,7 +20,7 @@
   import { emblem } from '../js/shell/icons.js';
   import { GAMES } from '../js/shell/records.js';
   import { h } from '../js/shell/dom.js';
-  document.body.append(h('div', { class: 'cafe' }, cafe({ stars: 72, day: '2026-06-04' }), h('div', { class: 'sign' }, h('span', {}, 'Table for One'))), h('div', { class: 'set' }, GAMES.map((id) => emblem(id))));
+  document.body.append(h('div', { id: 'wood' }), h('div', { class: 'cafe' }, cafe({ stars: 72, day: '2026-06-04' }), h('div', { class: 'sign' }, h('span', {}, 'Table for One'))), h('div', { class: 'set' }, GAMES.map((id) => emblem(id))));
 </script>
 </body>
 </html>

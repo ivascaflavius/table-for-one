@@ -64,7 +64,7 @@ function album(app) {
   });
   return [
     h('div', { class: 'row' },
-      h('button', { type: 'button', class: 'btn quiet', 'aria-pressed': String(!wish), onclick: () => choose(null) }, t.surprise),
+      h('button', { type: 'button', class: 'btn quiet', 'aria-pressed': String(!wish), onclick: () => choose(null) }, icon('dice'), t.surprise),
       h('button', { type: 'button', class: 'btn quiet', onclick: () => (ownPhotos().length >= MOST ? app.open('note', { title: t.name, text: t.mineFull }) : picker.click()) }, icon('photo'), t.mine)),
     picker,
     ownPhotos().length > 0 && h('div', { class: 'album' }, ownPhotos().map(({ id }) => h('div', { class: 'own' }, card(id), h('button', { type: 'button', class: 'btn quiet round', 'aria-label': `${t.remove}: ${nameOf(id)}`, onclick: () => remove(id) }, icon('bin'))))),
@@ -76,7 +76,7 @@ function album(app) {
 export default {
   id: 'jigsaw',
   makerVersion: 1,
-  images: ['brass', 'mahogany', 'felt'],
+  images: ['frame-gilded', 'frame-mahogany', 'felt'],
   demo: { ...demo, image: () => example },
   create,
   reduce,

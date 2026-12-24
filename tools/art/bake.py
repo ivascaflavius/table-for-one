@@ -16,11 +16,33 @@ import numpy as np
 R=lambda i:cv2.imread('p_'+i+'.png',-1)
 def w(n,l,q=84):
     im=np.hstack([R(i) for i in l]);cv2.imwrite(D+n+'.webp',im,[cv2.IMWRITE_WEBP_QUALITY,q])
-w('pipes',['pipe-4','pipe-5','pipe-3','pipe-7','pipe-15'],88);w('fittings',['boiler','dial','valve','valve-open','wheel'])
-w('saucers',['cloche','cloche-marked','plate','spill']);w('coins',['coin-'+str(2**i) for i in range(13)]);w('discs',['disc-you','disc-him']);w('chalk',['chalk-x','chalk-o'],70);w('chalk-grid',['chalk-grid'],60);w('key',['key']);w('card-back',['card-back'],82)
+w('chalk',['chalk-x','chalk-o'],70);w('chalk-grid',['chalk-grid'],60);
+back=R('card-back')[...,:3].astype(np.float32);T=back.shape[0];rng=np.random.default_rng(5);back=back[:, :T];yy,xx=np.mgrid[0:back.shape[0],0:back.shape[1]];edge=np.minimum(np.minimum(xx,back.shape[1]-1-xx),np.minimum(yy,back.shape[0]-1-yy))
+blur=lambda s:(lambda n:(n-n.mean())/n.std())(cv2.GaussianBlur(rng.normal(size=back.shape[:2]).astype(np.float32),(0,0),s))
+back*=np.array([.8,.93,.985]);back*=(1-np.exp(-edge/20)*(.2+.06*blur(12)))[...,None]
+rub=np.clip((blur(2)+.7*blur(9)-1.75+1.5*np.exp(-edge/9))*.8,0,1)[...,None]*.5;back=back*(1-rub)+np.array([150,190,214])*rub
+cv2.imwrite(D+'card-back.webp',np.clip(back,0,255).astype(np.uint8),[cv2.IMWRITE_WEBP_QUALITY,84])
+
+# Ink outlines, in nine parts for border-image. The line runs 4 px from the edge and wanders a little.
+INK = """<body style="margin:0;background:none"><svg width="0" height="0" style="position:absolute">
+<filter id="hand" x="-5%%" y="-5%%" width="110%%" height="110%%"><feTurbulence type="fractalNoise" baseFrequency=".016" numOctaves="2" seed="%d" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="%.1f" result="d"/><feGaussianBlur in="d" stdDeviation=".22"/></filter></svg>
+<svg id="x" width="%d" height="%d" style="display:block"><g filter="url(#hand)" fill="none">%s</g></svg>"""
+def line(size, inset, wide, colour, round_): return f'<rect x="{inset}" y="{inset}" width="{size-2*inset}" height="{size-2*inset}" rx="{round_}" stroke="{colour}" stroke-width="{wide}"/>'
+DARK = '#2c190c'
+SHAPES = {
+    'ink-card': (240, 3, line(240, 4, 3, DARK, 7) + line(240, 11, 1.2, '#6d4524', 4)),
+    'ink-label': (200, 8, line(200, 4, 2.7, DARK, 8)),
+    'ink-sign': (200, 5, line(200, 4, 3, DARK, 9) + line(200, 7, 2.6, '#d8b05a', 7) + line(200, 9.4, 1.3, DARK, 5)),
+    'ink-ring': (56, 11, '<circle cx="28" cy="28" r="25" stroke="' + DARK + '" stroke-width="2.7"/>'),
+}
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);pg=b.new_page(viewport={'width':300,'height':300},device_scale_factor=6)
+    for name,(size,seed,lines) in SHAPES.items():
+        pg.set_content(INK%(seed,3.4 if name=='ink-card' else 2.3,size,size,lines));pg.locator('#x').screenshot(path='/tmp/p.png',omit_background=True);im=cv2.imread('/tmp/p.png',-1).astype(np.float32);al=im[...,3:]/255;im[...,:3]*=al;im=cv2.resize(im,(size*2,size*2),interpolation=cv2.INTER_AREA);im[...,:3]/=np.maximum(im[...,3:]/255,.004);cv2.imwrite(D+name+'.webp',np.clip(im,0,255).astype(np.uint8),[cv2.IMWRITE_WEBP_QUALITY,90])
+    b.close()
 os.remove(S+'/bake.html');os.system(f'cp {S}/tools/art/emblems.html {S}/emb.html')
 with sync_playwright() as p:
-    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);pg=b.new_page(viewport={'width':560,'height':300},device_scale_factor=2);pg.goto('http://127.0.0.1:4173/emb.html');pg.wait_for_timeout(900)
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);pg=b.new_page(viewport={'width':560,'height':300},device_scale_factor=6);pg.goto('http://127.0.0.1:4173/emb.html');pg.wait_for_timeout(900)
     for i in ['pipes','spill','jigsaw','blocks','change','memory','noughts','four']:
         pg.locator('.e#'+i).screenshot(path='/tmp/p.png',omit_background=True);cv2.imwrite(D+'emblem-'+i+'.webp',cv2.imread('/tmp/p.png',-1),[cv2.IMWRITE_WEBP_QUALITY,84])
     pg.evaluate("document.body.style.background='#e9dcc0'");pg.screenshot(path='emb.png');b.close()

@@ -4,17 +4,19 @@ import { h } from '../../shell/dom.js';
 import { T } from '../../text.js';
 import { SIZE, room } from './rules.js';
 
+const WOODS = [0, 1, 0, 2]; // oak, mahogany and walnut, as rows of images/blocks.webp
+
 export function mount(root, { onMove, state: first }) {
   const t = T.g.blocks;
   const floor = h('div', { class: 'floor' });
-  const board = h('div', { class: 'board blocks', style: `--cols:${SIZE};--rows:${SIZE}` }, floor, h('div', { class: 'gap' }), h('div', { class: 'pull' }));
+  const board = h('div', { class: 'board blocks', style: `--cols:${SIZE};--rows:${SIZE}` }, floor, h('div', { class: 'gap' }), h('img', { class: 'pull', src: 'images/handle.webp', alt: '', draggable: 'false' }));
   const target = h('div', { class: 'target', hidden: true });
   root.append(board);
   let state = first;
   let drag = null; // { n, id, from, at, low, high }
 
   const blocks = first.blocks.map(({ long, across }, n) => {
-    const el = h('button', { type: 'button', class: `block ${across ? 'across' : 'down'} long${long} wood${n % 4}${n ? '' : ' key'}`, style: `--long:${long}` }, !n && h('img', { src: 'images/key.webp', alt: '', draggable: 'false' }));
+    const el = h('button', { type: 'button', class: `block ${across ? 'across' : 'down'} long${long}${n ? '' : ' key'}`, style: `--long:${long};--wood:${WOODS[n % 4]}` }, !n && h('img', { src: 'images/key.webp', alt: '', draggable: 'false' }));
     el.addEventListener('pointerdown', (e) => {
       if (drag || e.button) return;
       const [low, high] = room(state.blocks, n);

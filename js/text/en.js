@@ -172,8 +172,9 @@ export const en = {
       block: (n) => `Block ${n}`,
       at: (row, col, along) => `${along ? 'sideways' : 'up and down'}, row ${row}, column ${col}`,
       drawer: (n) => `Drawer ${n}`,
-      choose: 'Choose a drawer',
-      solved: 'solved',
+      solvedOnes: (n, all) => `Solved drawers: ${n} of ${all}`,
+      again: 'Play one again',
+      fewest: (n) => `fewest ${count(n, 'move', 'moves')}`,
     },
     change: {
       name: 'Small Change',
@@ -316,7 +317,7 @@ export const en = {
     bad: 'That isn’t a backup from this game.',
   },
   aboutPage: {
-    author: 'An idea by Flavius Ivașca, expanded and built using AI. The café, the waiter and the paintings are AI-generated too.',
+    author: 'An idea by Flavius Ivașca, expanded and built using AI. The pictures are AI-generated too.',
     profile: 'Flavius on GitHub',
     source: 'Source code',
     duels: 'Two of you? Play Dozen Duels',

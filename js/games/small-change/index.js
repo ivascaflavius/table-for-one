@@ -7,7 +7,7 @@ const t = T.g.change;
 export default {
   id: 'change',
   makerVersion: 1,
-  images: ['coins', 'leather', 'mahogany'],
+  images: ['coins', 'jar', 'leather', 'frame-mahogany'],
   demo,
   create,
   reduce,

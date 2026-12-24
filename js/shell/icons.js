@@ -29,6 +29,15 @@ const SIGNS = {
   next: '<path d="M9 5l7 7-7 7"/>',
   menu: '<path d="M4 20h16M6 20V10l6-5 6 5v10M10 20v-5h4v5"/>',
   again: '<path d="M19 8a8 8 0 1 0 1 5"/><path d="M20 4v5h-5"/>',
+  close: '<path d="M6 6l12 12M18 6L6 18" stroke-width="2.600"/>',
+  save: '<path d="M12 4v11M7.500 11l4.500 4.500 4.500-4.500M5 20h14"/>',
+  load: '<path d="M12 16V5M7.500 9L12 4.500 16.500 9M5 20h14"/>',
+  copy: '<rect x="8.500" y="8.500" width="11" height="11" rx="1.500"/><path d="M15.500 8.500v-4h-11v11h4"/>',
+  paste: '<path d="M8.500 5H6v15h12V5h-2.500"/><path d="M9 3.500h6v3.500H9zM9 12h6M9 15.500h4"/>',
+  people: '<circle cx="8.500" cy="8" r="3.200"/><path d="M2.500 19c.4-4 2.600-6 6-6s5.600 2 6 6M15 5.200a3.200 3.200 0 0 1 0 5.700M17 13.400c2.600.6 4 2.500 4.400 5.600"/>',
+  person: '<circle cx="12" cy="8" r="3.800"/><path d="M4.500 20c.5-4.600 3.200-7 7.500-7s7 2.400 7.500 7"/>',
+  code: '<path d="M8.500 7L3.500 12l5 5M15.500 7l5 5-5 5"/>',
+  dice: '<rect x="4.500" y="4.500" width="15" height="15" rx="3"/><path d="M9 9v.1M15 9v.1M12 12v.1M9 15v.1M15 15v.1" stroke-width="2.600"/>',
   play: '<path d="M8 5l11 7-11 7z" fill="currentColor"/>',
 };
 export const icon = (name) => draw(`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${SIGNS[name]}</svg>`);

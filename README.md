@@ -70,7 +70,7 @@ Pushing to `main` runs the tests and publishes to GitHub Pages if they pass. In 
 
 ## Credits
 
-An idea by [Flavius Ivașca](https://github.com/ivascaflavius), expanded and built using AI. The café, the waiter, the things around him and the jigsaw paintings are AI-generated pictures. The boards, pipes, coins and cards are drawn in code.
+An idea by [Flavius Ivașca](https://github.com/ivascaflavius), expanded and built using AI. The pictures are AI-generated: the café, the waiter, the jigsaw paintings, and the pieces and frames of the games.
 
 Lettering: [Yeseva One](https://fonts.google.com/specimen/Yeseva+One) by Jovanny Lemonad, under the [SIL Open Font License](fonts/LICENSE-yeseva.txt).
 

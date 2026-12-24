@@ -20,7 +20,7 @@ import { loadGame } from '../games/index.js';
 
 const PROFILE = 'https://github.com/ivascaflavius';
 const SITE = 'https://ivascaflavius.github.io';
-const link = (label, href) => h('a', { class: 'btn quiet', href, target: '_blank', rel: 'noopener' }, label);
+const link = (sign, label, href) => h('a', { class: 'btn quiet', href, target: '_blank', rel: 'noopener' }, icon(sign), label);
 
 const choices = (label, options, chosen, pick) => h('div', { class: 'choice', role: 'group', 'aria-label': label }, h('span', {}, label),
   h('div', { class: 'row' }, Object.entries(options).map(([id, name]) => button(name, () => pick(id), 'quiet small', { 'aria-pressed': String(id === String(chosen)) }))));
@@ -34,7 +34,7 @@ const volumes = () => Object.entries(T.volumes).map(([id, label]) => h('label', 
 })));
 
 const thingPicture = (id) => !['lights', 'cloth'].includes(id) && h('img', { src: `images/${id}.webp`, alt: '' });
-const closing = (app, label = T.close) => [button(label, app.close, 'quiet')];
+const closing = (app, label = T.close) => [button([icon('close'), label], app.close, 'quiet')];
 
 /** Sends a finished round, and says how that went on the button itself. */
 async function shareRound(app, dialog) {
@@ -61,12 +61,13 @@ export const dialogs = {
   pause: (app) => ({
     title: T.paused,
     body: [
-      button(T.how, () => app.open('how', { id: app.game }), 'quiet'),
-      button(T.restart, () => app.ask(T.restartAsk, app.restart), 'quiet'),
-      button(T.settings, () => app.open('settings'), 'quiet'),
+      button([icon('book'), T.how], () => app.open('how', { id: app.game }), 'quiet'),
+      button([icon('again'), T.restart], () => app.ask(T.restartAsk, app.restart), 'quiet'),
+      button([icon('gear'), T.settings], () => app.open('settings'), 'quiet'),
       mute(app),
+      button([icon('menu'), T.menu], () => app.go('menu'), 'quiet'),
     ],
-    end: [button([icon('menu'), T.menu], () => app.go('menu'), 'quiet'), button([icon('play'), T.resume], app.close)],
+    end: [button([icon('play'), T.resume], app.close, 'big')],
   }),
 
   result(app, dialog) {
@@ -88,7 +89,7 @@ export const dialogs = {
       end: [
         button([icon('menu'), T.menu], () => app.go('menu'), 'quiet'),
         canShare && button([icon(dialog.sent === 'copied' ? 'tick' : 'share'), dialog.sent === 'copied' ? T.result.copied : T.result.share], () => shareRound(app, dialog), 'quiet'),
-        round.level < 2 && result.stars > 0 && button(T.next, () => app.startRound(game.id, { level: round.level + 1, sure: true }), 'quiet'),
+        round.level < 2 && result.stars > 0 && button([icon('next'), T.next], () => app.startRound(game.id, { level: round.level + 1, sure: true }), 'quiet'),
         button([icon('again'), T.again], () => app.again(dialog)),
       ],
     };
@@ -98,13 +99,13 @@ export const dialogs = {
     kind: 'how',
     title: T.g[id || game.id].name,
     body: howBody(id || game.id),
-    end: [button(act ? [icon('play'), T.play] : T.gotIt, () => { if (act) act(); else app.close(); })],
+    end: [button(act ? [icon('play'), T.play] : [icon('tick'), T.gotIt], () => { if (act) act(); else app.close(); })],
   }),
 
   ask: (app, { title, text, yes, act }) => ({
     title,
     body: [h('p', {}, text)],
-    end: [button(T.cancel, app.close, 'quiet'), button(yes, () => { app.close(); act(); })],
+    end: [button([icon('close'), T.cancel], app.close, 'quiet'), button([icon('tick'), yes], () => { app.close(); act(); })],
   }),
   note: (app, { title = T.title, text }) => ({ title, body: [h('p', {}, text)], end: closing(app) }),
   // A list a game brings itself: the drawers, the album.
@@ -119,7 +120,7 @@ export const dialogs = {
       fits && from.count !== null && game.shared && h('p', {}, T.share.result(game.shared(from.count))),
       !fits && h('p', {}, T.share.newOne),
     ],
-    end: [button(T.close, app.close, 'quiet'), button([icon('play'), T.play], () => { app.close(); app.startRound(game.id, { level: from.level, seed: fits ? from.seed : null }); })],
+    end: [button([icon('close'), T.close], app.close, 'quiet'), button([icon('play'), T.play], () => { app.close(); app.startRound(game.id, { level: from.level, seed: fits ? from.seed : null }); })],
   }),
 
   cafe: (app) => {
@@ -148,7 +149,7 @@ export const dialogs = {
         h('div', { class: 'row' }, mute(app)),
         choices(T.throwsSetting, yesNo, now.throws, (id) => set({ throws: id === 'true' })),
         choices(T.guidesSetting, yesNo, now.guides, (id) => set({ guides: id === 'true' })),
-        Updates.canInstall() && button(T.install, () => (Updates.isApple() ? app.open('note', { title: T.install, text: T.installApple }) : Updates.install()), 'quiet'),
+        Updates.canInstall() && button([icon('save'), T.install], () => (Updates.isApple() ? app.open('note', { title: T.install, text: T.installApple }) : Updates.install()), 'quiet'),
       ],
       end: closing(app),
     };
@@ -158,7 +159,7 @@ export const dialogs = {
     title: T.about,
     body: [
       h('p', {}, T.aboutPage.author),
-      link(T.aboutPage.duels, `${SITE}/dozen-duels/`), link(T.aboutPage.profile, PROFILE), link(T.aboutPage.source, `${PROFILE}/table-for-one`),
+      link('people', T.aboutPage.duels, `${SITE}/dozen-duels/`), link('person', T.aboutPage.profile, PROFILE), link('code', T.aboutPage.source, `${PROFILE}/table-for-one`),
       h('p', {}, T.aboutPage.privacy), h('p', {}, T.aboutPage.license), h('p', { class: 'soft' }, T.aboutPage.font), h('p', { class: 'soft' }, T.aboutPage.version(APP_VERSION)),
     ],
     end: closing(app),
@@ -178,17 +179,17 @@ export const dialogs = {
       title: T.recordsPage.backup,
       body: [
         h('p', { class: 'soft' }, T.recordsPage.backupNote),
-        button(T.recordsPage.save, () => {
+        button([icon('save'), T.recordsPage.save], () => {
           const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
           h('a', { href: url, download: 'table-for-one-backup.json' }).click();
           setTimeout(() => URL.revokeObjectURL(url), 10000);
         }, 'quiet'),
-        button(dialog.copied ? T.result.copied : T.recordsPage.copy, async () => {
+        button(dialog.copied ? [icon('tick'), T.result.copied] : [icon('copy'), T.recordsPage.copy], async () => {
           try { await navigator.clipboard.writeText(text); dialog.copied = true; } catch (err) { dialog.said = text; }
           app.render();
         }, 'quiet'),
-        button(T.recordsPage.restore, () => file.click(), 'quiet'), file,
-        pasted, button(T.recordsPage.restorePasted, () => restore(pasted.value), 'quiet'),
+        button([icon('load'), T.recordsPage.restore], () => file.click(), 'quiet'), file,
+        pasted, button([icon('paste'), T.recordsPage.restorePasted], () => restore(pasted.value), 'quiet'),
         dialog.said && h('p', { class: 'good', role: 'status' }, dialog.said),
       ],
       end: closing(app),

@@ -13,7 +13,7 @@ const kind = (value) => Math.min(12, Math.log2(value));
 const face = (value) => h('span', { class: 'coin', style: `background-position:${(kind(value) * 100) / 12}% 0` });
 
 // The tip jar, with a coin in it for each tip.
-const JAR = (n) => `<svg viewBox="0 0 44 52" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<ellipse cx="${[14, 29, 21][i % 3] + (i > 2 ? 1 : 0)}" cy="${43 - Math.floor(i / 3) * 9 - (i % 3 === 2 ? 4 : 0)}" rx="8.500" ry="4" fill="#e4b94c" stroke="#6b4a12" stroke-width="1.300"/>`).join('')}<path d="M10 6h24v5c5 2 7 5 7 10v22c0 4-2 6-6 6H9c-4 0-6-2-6-6V21c0-5 2-8 7-10z" fill="#dff1ee" fill-opacity=".3" stroke="#e9f5f2" stroke-width="1.800"/><path d="M9 5h26" stroke="#c79a4b" stroke-width="5" stroke-linecap="round"/><path d="M9 22v18" stroke="#fff" stroke-width="2.400" stroke-linecap="round" opacity=".8"/></svg>`;
+const JAR = (n) => `<svg viewBox="0 0 44 61" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<ellipse cx="${[14, 30, 22][i % 3] + (i > 2 ? 1 : 0)}" cy="${52 - Math.floor(i / 3) * 9.5 - (i % 3 === 2 ? 4 : 0)}" rx="8" ry="4" fill="#dcae4a" stroke="#4d3208" stroke-width="1.400"/>`).join('')}<image href="images/jar.webp" width="44" height="61" preserveAspectRatio="none"/></svg>`;
 
 export function mount(root, { onMove, tell, ask, state: first }) {
   const t = T.g.change;
@@ -22,7 +22,7 @@ export function mount(root, { onMove, tell, ask, state: first }) {
   const floor = h('div', { class: 'floor' }, Array.from({ length: size * size }, () => h('i')));
   const board = h('div', { class: 'board change', tabindex: 0, role: 'group', 'aria-label': t.board, style: `--cols:${size};--rows:${size}` }, floor);
   const goals = h('div', { class: 'goals' });
-  const finish = button(T.finish, () => (goalsReached(state) === 3 || isStuck(state) ? onMove({ type: 'finish' }) : ask(t.finishAsk, () => onMove({ type: 'finish' }))), 'small');
+  const finish = button([icon('tick'), T.finish], () => (goalsReached(state) === 3 || isStuck(state) ? onMove({ type: 'finish' }) : ask(t.finishAsk, () => onMove({ type: 'finish' }))), 'small');
   root.classList.add('with-goals');
   root.append(h('div', { class: 'goal-row' }, goals, finish), board);
   let state = first;
