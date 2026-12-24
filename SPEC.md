@@ -1,6 +1,6 @@
 # Table for One: specification
 
-What the game is, how each part works, and why. Nothing is built yet: this is the plan to review. The questions left to settle are in [section 11](#11-to-decide-in-review).
+What the game is, how each part works, and why. It's being built in the stages of section 9.
 
 ## 1. Overview
 
@@ -77,7 +77,7 @@ A finished round earns one to three stars. The best result for each game and lev
 |---|---|---|---|---|
 | 1 | Steam Pipes | Puzzle | 2 to 5 min | A seed |
 | 2 | Don't Spill | Puzzle | 2 to 6 min | A seed |
-| 3 | Jigsaw | Puzzle | 3 to 10 min | A photo and a seed |
+| 3 | Jigsaw | Puzzle | 3 to 10 min | A picture and a seed |
 | 4 | Sliding Blocks | Puzzle | 2 to 8 min | A prepared set |
 | 5 | Small Change | Puzzle | 5 to 10 min | A seed |
 | 6 | Memory | Puzzle | 1 to 4 min | A seed |
@@ -127,7 +127,7 @@ A tray of covered saucers. Some hold a full cup. Find them without lifting one.
 - On the smallest phones, Strong's squares are about 33 px. Holding shows an enlarged ring around the chosen saucer before the finger lifts, and sliding away cancels.
 
 ### 3.3 Jigsaw
-Real travel photos, cut into real jigsaw shapes.
+Paintings from the café walls, cut into real jigsaw shapes.
 
 - Pieces wait in a tray. **Drag** one onto the table and it clicks in when it's near its place. Anywhere else, it stays where it's dropped. **Tapping** a piece, then a place, works too.
 - The tray scrolls sideways. A piece is only picked up when the finger moves towards the board, so scrolling never grabs one by accident. An **Edges only** button filters it.
@@ -141,15 +141,13 @@ Real travel photos, cut into real jigsaw shapes.
 
 - **The seed** cuts the pieces and shuffles the tray. The knobs are drawn as curves, and every neighbouring pair shares one curve, so there are no gaps.
 - **Hint:** puts one piece in its place.
-- With a photo in landscape, columns and rows swap.
+- With one of your own photos in landscape, columns and rows swap.
 
-**The photos**
-- 12 to 20 of Flavius's own, each with a place name in both languages. They're shown in an album, and finished ones get a stamp for each level.
-- Good ones have detail everywhere: streets, markets, rooftops, harbours. Large empty skies make dull pieces.
-- Cropped to 3:4 or 4:3, at most 1600 px on the long side, WebP, under 250 KB each.
-- **All hidden data is removed**, the location above all, by a script that a test checks. No recognisable strangers in the foreground.
-- Four are part of the first download. The rest load quietly afterwards, so all of them work offline.
-- Until they arrive, a few scenes drawn in code stand in.
+**The paintings**
+- Twelve, made with an AI image generator in one style, ink and watercolour: towns, landscapes and close-ups with detail in every corner. About says how they were made. They're shown in an album, and finished ones get a stamp for each level.
+- Cropped to 3:4, 1200 × 1600 px, WebP, under 300 KB each, with a small copy for the album. `tools/prepare-pictures.py` does this and drops all hidden data, which a test checks.
+- The small copies are part of the first download. The large ones load quietly afterwards, so all of them work offline.
+- To add one: run the tool, then add its name to `album.js` and to both text files.
 
 **Your own photo**
 - "Use my photo" opens the device's picker. The photo is turned the right way up, scaled down to 1600 px and kept **on this device only**. It's never uploaded.
@@ -263,7 +261,7 @@ Games go by the names above. "Don't Spill" was called Tripwire while planning, b
 - **Colours:** marble, dark coffee, brass and bottle green, with a warm red for alerts. Brass is for edges and ornaments, never for text, because it's too pale to read.
 - **By day,** the light theme: clear window, soft shadows. **In the evening,** the dark one: lamplight, dark marble, lights in the street.
 - **Weather** at the window is chosen each day by the date: sun, clouds, rain or snow. It's decoration only.
-- **Drawing:** SVG and CSS, with canvas for the jigsaw. Everything is original and drawn in code, apart from the photos.
+- **Drawing:** SVG and CSS, with canvas for the jigsaw. Everything is original and drawn in code, apart from the jigsaw paintings.
 - **Motion:** pieces have a little weight. Most animations last under 400 ms and never hold up the next move. With reduced motion on, they become fades, and steam and weather stand still.
 - It must not look like Dozen Duels: stone and metal here, wood there.
 
@@ -298,7 +296,7 @@ Stars add things to the room, and they stay.
 - It's worked out from the date on the device, so it needs no server. The day is fixed when the round starts, even if it ends after midnight.
 - The first finished attempt counts, and it can be played again for fun. A small calendar shows the finished days. A missed day is simply empty: no lost streaks, no warnings.
 - Its stars count for that game's Medium level, too.
-- The jigsaw uses one of the built-in photos.
+- The jigsaw uses one of the paintings.
 
 ### 5.3 Sharing a round
 - On the result, after Play again: one line of text and a link to **the same board**. "I freed the key in 14 moves, the fewest possible. Your turn:"
@@ -338,7 +336,7 @@ index.html  style.css  LICENSE
 manifest.webmanifest  icons/
 sw.js                offline copy of every file
 art/                 the cover
-photos/              jigsaw photos, with a list of names
+pictures/            the jigsaw paintings, large and small
 js/
   main.js            startup, menu, dialogs
   text.js  text/     all wording: en.js and ro.js
@@ -361,7 +359,7 @@ js/
     four-in-a-row/   ...  ai.js
 tools/
   make-drawers.js    finds the drawers for Sliding Blocks
-  prepare-photos.js  scales photos and removes hidden data
+  prepare-pictures.py  crops and scales pictures, and removes hidden data
 tests/
 ```
 
@@ -419,7 +417,7 @@ export default {
 
 | What | Target on a mid-range phone |
 |---|---|
-| First load, without photos | Under 300 KB compressed |
+| First load, without pictures | Under 300 KB compressed |
 | Response to a tap | Visible within 100 ms |
 | Opening a game | Under half a second |
 | Dragging a piece of a 48-piece jigsaw | 60 frames a second |
@@ -451,7 +449,7 @@ For the boards, over at least 500 seeds for each level:
 
 For the waiter, a few hundred simulated games: Strong beats Medium, Medium beats Mild, and Strong can be beaten.
 
-For the rest: every phrase exists in both languages, photos carry no hidden data, every file is in `sw.js`, and links are checked safely. Browser tests cover starting a round, leaving and continuing it, Back, both themes, and 320 px wide.
+For the rest: every phrase exists in both languages, pictures carry no hidden data, every file is in `sw.js`, and links are checked safely. Browser tests cover starting a round, leaving and continuing it, Back, both themes, and 320 px wide.
 
 ## 9. Build order
 
@@ -471,14 +469,3 @@ Each stage is published and playable by itself. This section goes once everythin
 - Vanishing Tic-Tac-Toe and Pop Out Four in a Row, from Dozen Duels
 - More puzzles: peg solitaire, lights out, nonograms
 - More photo albums, one for each trip
-
-## 11. To decide in review
-
-Each has an answer already, used unless you change it.
-
-1. **Name of the minesweeper-like game:** Don't Spill, instead of Tripwire.
-2. **Tic-Tac-Toe level after three rounds:** Rock Paper Scissors decides. The alternative is to call it a draw, as Dozen Duels does.
-3. **Spilling a cup:** carry on for one star. The alternative is the classic way, where the round ends.
-4. **Photos:** you choose 12 to 20. They're needed for stage 3, not before, and they'll be public in the repository.
-5. **License:** MIT for the code, as in Dozen Duels. The photos stay yours, all rights reserved, unless you'd rather share them too.
-6. **The old Tic-Tac-Toe, Pipes and Memory:** once stage 4 is published, add a link to this one, then archive the repositories. Their pages stay online.
