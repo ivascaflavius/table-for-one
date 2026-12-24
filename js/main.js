@@ -43,7 +43,8 @@ let opener = null; // what to give the focus back to when the dialogs close
 // For screen readers: what changed by itself, or as a result.
 function say(text) { document.getElementById('said').textContent = text; }
 
-const keyOf = (el) => el?.getAttribute('aria-label') || el?.textContent;
+// With the name of its group, as several settings have the same Yes and No.
+const keyOf = (el) => el && [el.closest('[role=group]')?.getAttribute('aria-label'), el.getAttribute('aria-label') || el.textContent].filter(Boolean).join(': ');
 
 /** Changes what's inside an element without touching what stays, so that it doesn't flicker. */
 function refill(el, children) {

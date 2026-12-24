@@ -148,10 +148,10 @@ export const dialogs = {
         hasArrived('cloth', total) && choices(T.tableTop, T.tableTops, now.tableTop, (tableTop) => set({ tableTop })),
         ...volumes(),
         hasArrived('gramophone', total) && choices(T.tunes, T.tuneNames, now.tunes, (tunes) => set({ tunes })),
-        h('div', { class: 'row' }, mute(app)),
+        choices(T.mute, yesNo, now.muted, (id) => set({ muted: id === 'true' })),
         choices(T.throwsSetting, yesNo, now.throws, (id) => set({ throws: id === 'true' })),
         choices(T.guidesSetting, yesNo, now.guides, (id) => set({ guides: id === 'true' })),
-        Updates.canInstall() && button([icon('save'), T.install], () => (Updates.isApple() ? app.open('note', { title: T.install, text: T.installApple }) : Updates.install()), 'quiet'),
+        Updates.canInstall() && h('div', { class: 'row' }, button([icon('save'), T.install], () => (Updates.isApple() ? app.open('note', { title: T.install, text: T.installApple }) : Updates.install()), 'quiet')),
       ],
     };
   },

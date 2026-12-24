@@ -172,8 +172,11 @@ small { font-size: .82rem; }
 .page > .bar { flex-direction: row-reverse; } /* the way back is on the left, and gets the focus */
 .page > .scroll { flex: 1 1 auto !important; padding: 10px 14px 18px; mask: none; }
 .paper { width: 100%; max-width: 480px; margin: 0 auto; padding: 18px 20px 20px; display: flex; flex-direction: column; align-items: center; gap: 13px; }
-.choice { width: 100%; } .choice > span { display: block; color: var(--soft); font-size: .92rem; margin-bottom: 5px; }
-.volume { width: 100%; display: grid; grid-template-columns: 5.5em 1fr; align-items: center; gap: 12px; text-align: left; }
+/* Settings, a line each: what it is on the left, the choice on the right. Where
+   both don't fit beside each other, the choice goes under its name. */
+:is(.choice, .volume) { width: 100%; min-height: 66px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 14px; padding: 8px 0 10px; border-bottom: 1.5px dashed var(--line); text-align: left; }
+:is(.choice, .volume) > span { flex: 1 1 4.6em; } .choice > span { flex-basis: min-content; } .choice > .row { justify-content: flex-end; max-width: 100%; margin-left: auto; } .volume input { flex: 1 1 58%; }
+.paper:has(> .choice) { gap: 0; padding-top: 10px; } .paper:has(> .choice) > .row { padding-top: 18px; } .paper > .choice:last-child { border-bottom: 0; }
 .volume input { width: 100%; height: 44px; margin: 0; background: none; -webkit-appearance: none; appearance: none; touch-action: pan-y; }
 .volume input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: #6d4524; box-shadow: 0 0 0 1.5px #2c190c; } .volume input::-moz-range-track { height: 6px; border-radius: 3px; background: #6d4524; box-shadow: 0 0 0 1.5px #2c190c; }
 .volume input::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -11px; border: 2.5px solid #2c190c; border-radius: 50%; background: radial-gradient(circle at 38% 30%, #ecc977, #c8963f 70%); box-shadow: 0 2px 4px rgb(0 0 0 / .5); } .volume input::-moz-range-thumb { width: 26px; height: 26px; border: 2.5px solid #2c190c; border-radius: 50%; background: radial-gradient(circle at 38% 30%, #ecc977, #c8963f 70%); }
@@ -326,7 +329,7 @@ textarea { width: 100%; font: inherit; color: var(--ink); background: rgb(255 25
 /* ---------------------------------------------------------------- sizes */
 @media (max-width: 899px) { .tile:not(.wide) { padding-left: 11px; padding-right: 9px; column-gap: 8px; } .tile:not(.wide) .emblem { width: 56px; height: 56px; } .tile:not(.wide) .name { font-size: 1rem; } }
 @media (max-width: 385px) { .tile:not(.wide) { padding-left: 9px; padding-right: 7px; column-gap: 6px; } .tile:not(.wide) .emblem { width: 48px; height: 48px; } .tile:not(.wide) .name { font-size: .95rem; } }
-@media (max-width: 430px) { .btn.tool { font-size: .82rem; letter-spacing: -.01em; } .menu .foot { padding: 8px 6px 14px; } .menu .foot .row { flex-wrap: nowrap; gap: 6px; } .menu .foot .btn { font-size: .95rem; gap: 6px; } .menu .foot .btn.quiet { padding: 4px 6px 5px; } .board { --edge: 14px; --pad: 4px; } .pipes, .blocks, .noughts { --edge: 15px; } .four { --edge: 16px; } .spill { --edge: 11px; --pad: 3px; } }
+@media (max-width: 430px) { .choice .btn.small { padding-inline: 8px; } .choice > .row { gap: 6px; } .choice { column-gap: 8px; } .btn.tool { font-size: .82rem; letter-spacing: -.01em; } .menu .foot { padding: 8px 6px 14px; } .menu .foot .row { flex-wrap: nowrap; gap: 6px; } .menu .foot .btn { font-size: .95rem; gap: 6px; } .menu .foot .btn.quiet { padding: 4px 6px 5px; } .board { --edge: 14px; --pad: 4px; } .pipes, .blocks, .noughts { --edge: 15px; } .four { --edge: 16px; } .spill { --edge: 11px; --pad: 3px; } }
 @media (min-width: 700px) {
   .backdrop { align-items: center; } 
   .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 14px; } .tile { min-height: 104px; } .tile .emblem { width: 66px; height: 66px; }
