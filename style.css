@@ -165,7 +165,7 @@ small { font-size: .82rem; }
 .sheet > .scroll { flex: 0 1 auto !important; padding: 6px 5px 8px; align-items: center; mask: linear-gradient(transparent, #000 8px, #000 calc(100% - 14px), transparent); }
 .sheet > .end { padding-top: 2px; }
 /* A page: the whole screen, on the bare table. */
-.covered { visibility: hidden; }
+#app.behind-page { visibility: hidden; }
 .backdrop:has(> .page) { background: none; }
 .sheet.page { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); gap: 0; box-shadow: none; }
 .page > .bar { flex-direction: row-reverse; } /* the way back is on the left, and gets the focus */

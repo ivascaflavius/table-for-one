@@ -105,7 +105,7 @@ function render() {
   drawDialog(overlay, dialog);
   root.inert = !!dialog;
   // What a page covers isn't drawn at all, so that it can't shine through.
-  root.classList.toggle('covered', !!overlay.querySelector('.page'));
+  root.classList.toggle('behind-page', !!overlay.querySelector('.page'));
 
   // Redrawing replaces the button that was just used, so hand the focus on.
   if (dialog) {
