@@ -279,7 +279,7 @@ Games go by the names above. "Don't Spill" was called Tripwire while planning, b
 - **Weather** at the window is chosen each day by the date: sun, clouds, rain or snow. It's decoration only.
 - **Pictures:** made with an AI image generator, all in one style. `tools/art/` cuts them out, calms them down where text goes on top, adds the numbers to the coins, and saves them small. Chalk, borders, icons and the backs of the cards are drawn in code.
 - **Motion:** pieces have a little weight. Most animations last under 400 ms and never hold up the next move. With reduced motion on, they become fades, and steam and weather stand still.
-- **Samsung Internet** recolours pages in its own dark mode, and a page can neither stop nor notice it for certain. `index.html` has the `color-scheme` tag it may read, and the menu there shows a note on how to turn it off, until it's dismissed.
+- **Samsung Internet** recolours pages in its own dark mode, and a page can neither stop nor notice it for certain. It ignores `color-scheme`, as a tag and in the styles. The café's menu there shows a note on how to turn it off (⋮, Light sites), until it's dismissed.
 - It must not look like Dozen Duels: a dark table with metal, leather and enamel here, pale pine there.
 
 ### 4.2 The café fills up

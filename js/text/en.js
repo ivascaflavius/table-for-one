@@ -40,7 +40,7 @@ export const en = {
   otherTab: 'Close the other tabs with this game first, then try again.',
   notSaved: 'This browser isn’t letting the game save. You can still play.',
   roundLost: 'The unfinished round couldn’t be opened, so it was cleared. Your stars are safe.',
-  colours: { title: 'Do the colours look odd?', text: 'Samsung Internet recolours pages in dark mode. In its settings, open Labs and turn on “Use website dark theme”.' },
+  colours: { title: 'Do the colours look odd?', text: 'Samsung Internet recolours pages in dark mode. Open its menu (⋮) and choose “Light sites”.' },
   language: 'Language',
   theme: 'Theme',
   themes: { auto: 'Automatic', light: 'Day', dark: 'Evening' },

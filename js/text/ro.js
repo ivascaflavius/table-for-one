@@ -42,7 +42,7 @@ export const ro = {
   otherTab: 'Închide celelalte file cu jocul, apoi încearcă din nou.',
   notSaved: 'Browserul nu lasă jocul să salveze. Poți juca în continuare.',
   roundLost: 'Jocul neterminat nu a putut fi deschis, așa că a fost șters. Stelele tale sunt în siguranță.',
-  colours: { title: 'Culorile arată ciudat?', text: 'Samsung Internet recolorează paginile în modul întunecat. În setările lui, deschide Labs și activează „Use website dark theme” (numele poate fi tradus).' },
+  colours: { title: 'Culorile arată ciudat?', text: 'Samsung Internet recolorează paginile în modul întunecat. Deschide meniul lui (⋮) și alege „Site luminos”.' },
   language: 'Limbă',
   theme: 'Temă',
   themes: { auto: 'Automată', light: 'Ziua', dark: 'Seara' },
