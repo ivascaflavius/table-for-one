@@ -9,7 +9,7 @@ import { h } from './shell/dom.js';
 import { icon } from './shell/icons.js';
 import { createNavigation } from './shell/navigation.js';
 import { keepAwake, preventAccidents, watchTouches } from './shell/phone.js';
-import { playSound, setMusic, startAudio } from './shell/audio.js';
+import { hasMusic, playSound, setMusic, startAudio } from './shell/audio.js';
 import { arrivedBetween } from './shell/cafe.js';
 import { createRound, isValidRound } from './shell/round.js';
 import { totalStars } from './shell/records.js';
@@ -124,7 +124,7 @@ function render() {
   const playing = app.screen === 'play' && !dialog;
   if (app.play) { if (playing) app.play.resume(); else app.play.pause(); }
   keepAwake(playing ? 5 : 0);
-  setMusic(playing || app.screen === 'menu' || app.screen === 'game');
+  setMusic(hasMusic(app.dialogs.map(({ name }) => name)));
   navigation.refresh();
 }
 

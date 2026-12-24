@@ -193,6 +193,10 @@ export function updateSound() {
   }
 }
 
+/** The café always has music, except while a round is paused. Settings are the
+    exception to that, or their music slider couldn't be heard. */
+export const hasMusic = (dialogs) => !dialogs.includes('pause') || dialogs.at(-1) === 'settings';
+
 export function setMusic(on) {
   if (wanted === on) return;
   wanted = on;

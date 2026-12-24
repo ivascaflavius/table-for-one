@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { beat } from '../js/shell/audio.js';
+import { beat, hasMusic } from '../js/shell/audio.js';
 
 for (const tunes of ['piano', 'gramophone']) {
   test(`the ${tunes} stays gentle, in range, and never stops for long`, () => {
@@ -14,3 +14,8 @@ for (const tunes of ['piano', 'gramophone']) {
     }
   });
 }
+
+test('only a paused round is without music', () => {
+  for (const dialogs of [[], ['result'], ['settings'], ['about'], ['cafe'], ['how'], ['pause', 'settings']]) assert.ok(hasMusic(dialogs), `${dialogs}`);
+  for (const dialogs of [['pause'], ['pause', 'how'], ['pause', 'ask']]) assert.ok(!hasMusic(dialogs), `${dialogs}`);
+});

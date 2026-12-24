@@ -441,7 +441,7 @@ export default {
 ### 7.6 Sound
 - Made in the browser, with no files to download. It starts after the first tap and stops when the page is hidden.
 - **Effects:** porcelain, coins, steam, a wooden drawer, cards on felt.
-- **Music:** a slow café waltz on piano and accordion, very quiet. The gramophone adds a second set.
+- **Music:** a slow café waltz on piano and accordion, very quiet. The gramophone adds a second set. It plays everywhere, except while a round is paused. Settings opened from there have it, so that its volume can be heard.
 - Separate volumes for effects and music, and a mute button on the pause menu. Nothing is told by sound alone.
 
 ### 7.7 Performance

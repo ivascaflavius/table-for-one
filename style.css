@@ -158,7 +158,7 @@ small { font-size: .82rem; }
 :is(.sheet:not(.page) > .scroll, .paper) > .btn.quiet { width: 100%; max-width: 330px; min-height: 52px; justify-content: flex-start; gap: 14px; padding: 4px 6px; font-size: 1.14rem; text-align: left; border: 0; border-image: none; border-bottom: 1.5px dashed var(--line); border-radius: 0; background: none; box-shadow: none; }
 :is(.sheet:not(.page) > .scroll, .paper) > .btn.quiet .icon { width: 1.45em; height: 1.45em; }
 :is(.sheet:not(.page) > .scroll, .paper) > .btn.quiet:active { transform: none; background: var(--age); }
-:is(.sheet:not(.page) > .scroll, .paper) > .btn.quiet[aria-pressed='true'] { color: var(--good); text-shadow: none; transform: none; } :is(.sheet:not(.page) > .scroll, .paper) > .btn.quiet[aria-pressed='true']::after { content: '✓'; margin-left: auto; font: 700 1.2rem system-ui, sans-serif; }
+:is(.sheet:not(.page) > .scroll, .paper) > .btn.quiet[aria-pressed='true'] { color: var(--good); text-shadow: none; transform: none; } :is(.sheet:not(.page) > .scroll, .paper) > .btn.quiet[aria-pressed='true']::after { content: '✓'; content: '✓' / ''; margin-left: auto; font: 700 1.2rem system-ui, sans-serif; }
 :is(.sheet:not(.page) > .scroll, .paper):has(> .btn.quiet) { gap: 0; } :is(.sheet:not(.page) > .scroll, .paper):has(> .btn.quiet) > :is(p, textarea) { margin: 8px 0; }
 /* It's there at once: while it faded or slid in, phones showed the café through it.
    min-height lets it shrink, or it would push the buttons off the screen. */
