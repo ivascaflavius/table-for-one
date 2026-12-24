@@ -34,7 +34,7 @@ const volumes = () => Object.entries(T.volumes).map(([id, label]) => h('label', 
   onchange: () => { if (id === 'sound') playSound('tap'); },
 })));
 
-const thingPicture = (id) => !['lights', 'cloth'].includes(id) && h('img', { src: `images/${id}.webp`, alt: '' });
+const thingPicture = (id) => h('img', { src: `images/${id}.webp`, alt: '' });
 const closing = (app, label = T.close) => [button([icon('close'), label], app.close, 'quiet')];
 
 /** Sends a finished round, and says how that went on the button itself. */
@@ -130,7 +130,7 @@ export const dialogs = {
       page: true,
       title: T.cafe.title,
       body: [h('p', { class: 'soft' }, T.cafe.note), h('ul', { class: 'arrivals' }, ARRIVALS.map(({ at, id }) => h('li', { class: hasArrived(id, total) ? 'here' : '' },
-        thingPicture(id) || h('span'), h('span', {}, T.cafe.things[id]), icon(hasArrived(id, total) ? 'tick' : 'star'), h('small', {}, hasArrived(id, total) ? T.cafe.here : T.cafe.away(at)))))],
+        thingPicture(id), h('span', {}, T.cafe.things[id]), icon(hasArrived(id, total) ? 'tick' : 'star'), h('small', {}, hasArrived(id, total) ? T.cafe.here : T.cafe.away(at)))))],
     };
   },
 

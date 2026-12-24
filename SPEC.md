@@ -277,7 +277,7 @@ Games go by the names above. "Don't Spill" was called Tripwire while planning, b
 
 - **By day,** the light theme: morning in the street, pale paper. **In the evening,** the dark one: blue dusk, lamplight, and the same paper in a warmer, darker light.
 - **Weather** at the window is chosen each day by the date: sun, clouds, rain or snow. It's decoration only.
-- **Pictures:** made with an AI image generator, all in one style. `tools/art/` cuts them out, calms them down where text goes on top, adds the numbers to the coins, and saves them small. Chalk, borders, icons and the backs of the cards are drawn in code.
+- **Pictures:** made with an AI image generator, all in one style. `tools/art/` cuts them out, calms them down where text goes on top, adds the numbers to the coins, and saves them small. The string of lights and the tablecloth in the list of arrivals, chalk, borders, icons and the backs of the cards are drawn in code.
 - **Motion:** pieces have a little weight. Most animations last under 400 ms and never hold up the next move. With reduced motion on, they become fades, and steam and weather stand still.
 - **Samsung Internet** recolours pages in its own dark mode, and a page can neither stop nor notice it for certain. It ignores `color-scheme`, as a tag and in the styles. The café's menu there shows a note on how to turn it off (⋮, Light sites), until it's dismissed.
 - It must not look like Dozen Duels: a dark table with metal, leather and enamel here, pale pine there.
