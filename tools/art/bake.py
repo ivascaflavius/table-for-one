@@ -25,7 +25,7 @@ cv2.imwrite(D+'card-back.webp',np.clip(back,0,255).astype(np.uint8),[cv2.IMWRITE
 
 # Ink outlines, in nine parts for border-image. The line runs 4 px from the edge and wanders a little.
 INK = """<body style="margin:0;background:none"><svg width="0" height="0" style="position:absolute">
-<filter id="hand" x="-5%%" y="-5%%" width="110%%" height="110%%"><feTurbulence type="fractalNoise" baseFrequency=".016" numOctaves="2" seed="%d" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="%.1f" result="d"/><feGaussianBlur in="d" stdDeviation=".22"/></filter></svg>
+<filter id="hand" x="-5%%" y="-5%%" width="110%%" height="110%%"><feTurbulence type="fractalNoise" baseFrequency="%s" numOctaves="2" seed="%d" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="%.1f" result="d"/><feGaussianBlur in="d" stdDeviation=".22"/></filter></svg>
 <svg id="x" width="%d" height="%d" style="display:block"><g filter="url(#hand)" fill="none">%s</g></svg>"""
 def line(size, inset, wide, colour, round_): return f'<rect x="{inset}" y="{inset}" width="{size-2*inset}" height="{size-2*inset}" rx="{round_}" stroke="{colour}" stroke-width="{wide}"/>'
 DARK = '#2c190c'
@@ -38,13 +38,18 @@ SHAPES = {
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);pg=b.new_page(viewport={'width':300,'height':300},device_scale_factor=6)
     for name,(size,seed,lines) in SHAPES.items():
-        pg.set_content(INK%(seed,3.4 if name=='ink-card' else 2.3,size,size,lines));pg.locator('#x').screenshot(path='/tmp/p.png',omit_background=True);im=cv2.imread('/tmp/p.png',-1).astype(np.float32);al=im[...,3:]/255;im[...,:3]*=al;im=cv2.resize(im,(size*2,size*2),interpolation=cv2.INTER_AREA);im[...,:3]/=np.maximum(im[...,3:]/255,.004);cv2.imwrite(D+name+'.webp',np.clip(im,0,255).astype(np.uint8),[cv2.IMWRITE_WEBP_QUALITY,90])
+        pg.set_content(INK%(*(('.012',seed,3.4) if name=='ink-card' else ('.007',seed,2.6)),size,size,lines));pg.locator('#x').screenshot(path='/tmp/p.png',omit_background=True);im=cv2.imread('/tmp/p.png',-1).astype(np.float32);al=im[...,3:]/255;im[...,:3]*=al;im=cv2.resize(im,(size*2,size*2),interpolation=cv2.INTER_AREA);im[...,:3]/=np.maximum(im[...,3:]/255,.004);cv2.imwrite(D+name+'.webp',np.clip(im,0,255).astype(np.uint8),[cv2.IMWRITE_WEBP_QUALITY,90])
     b.close()
+def even(im):
+    """Every game's picture the same size to the eye, and in the middle of its square."""
+    solid=im[...,3]>150;ys,xs=np.where(solid);cy,cx=(ys.min()+ys.max()+1)/2,(xs.min()+xs.max()+1)/2;h,w=np.ptp(ys)+1,np.ptp(xs)+1
+    k=min(196/np.sqrt(h*w),224/max(h,w));f=im.astype(np.float32);f[...,:3]*=f[...,3:]/255
+    f=cv2.warpAffine(f,np.float32([[k,0,120-cx*k],[0,k,118-cy*k]]),(240,240),flags=cv2.INTER_AREA if k<1 else cv2.INTER_CUBIC);f[...,:3]/=np.maximum(f[...,3:]/255,.004);return np.clip(f,0,255).astype(np.uint8)
 os.remove(S+'/bake.html');os.system(f'cp {S}/tools/art/emblems.html {S}/emb.html')
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);pg=b.new_page(viewport={'width':560,'height':300},device_scale_factor=6);pg.goto('http://127.0.0.1:4173/emb.html');pg.wait_for_timeout(900)
     for i in ['pipes','spill','jigsaw','blocks','change','memory','noughts','four']:
-        pg.locator('.e#'+i).screenshot(path='/tmp/p.png',omit_background=True);cv2.imwrite(D+'emblem-'+i+'.webp',cv2.imread('/tmp/p.png',-1),[cv2.IMWRITE_WEBP_QUALITY,84])
+        pg.locator('.e#'+i).screenshot(path='/tmp/p.png',omit_background=True);cv2.imwrite(D+'emblem-'+i+'.webp',even(cv2.imread('/tmp/p.png',-1)),[cv2.IMWRITE_WEBP_QUALITY,84])
     pg.evaluate("document.body.style.background='#e9dcc0'");pg.screenshot(path='emb.png');b.close()
 os.remove(S+'/emb.html');srv.kill()
 

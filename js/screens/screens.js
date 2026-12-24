@@ -38,7 +38,18 @@ function todayCard(app) {
     emblem(id), h('span', { class: 'name' }, h('small', {}, T.today.title), done ? T.today.done(T.g[id].name) : T.today.ready(T.g[id].name)), done ? icon('tick') : icon('next'));
 }
 
-const isEvening = () => { const { theme } = getSettings(); return theme === 'dark' || (theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches); };
+export const isEvening = () => { const { theme } = getSettings(); return theme === 'dark' || (theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches); };
+
+// The café is a large picture that moves. It's made once and kept for as long as
+// it would look the same, or it would flicker whenever the menu is drawn again.
+let room = null; // { looks, el }
+function theCafe(options) {
+  const looks = JSON.stringify(options);
+  if (room?.looks !== looks) room = { looks, el: h('div', { class: 'cafe' }, h('div', { class: 'sign', 'aria-hidden': 'true' }, h('span', {}, T.title)), cafe({ ...options, onCat: () => playSound('purr') })) };
+  // Next time, nothing in it is new.
+  room.looks = JSON.stringify({ ...options, fresh: [] });
+  return room.el;
+}
 
 let calendar = null; // the month being looked at: [year, month]
 
@@ -50,7 +61,7 @@ export const screens = {
     if (fresh.length) store('fresh', null);
     return [
       h('h1', { class: 'hidden' }, T.title),
-      h('div', { class: 'cafe' }, h('div', { class: 'sign', 'aria-hidden': 'true' }, h('span', {}, T.title)), cafe({ stars: total, day: today(), evening: isEvening(), fresh, onCat: () => playSound('purr') })),
+      theCafe({ stars: total, day: today(), evening: isEvening(), fresh }),
       h('div', { class: 'scroll' }, h('div', { class: 'tiles' }, todayCard(app), LIST.map((game) => tile(app, game))),
         button([icon('star'), next ? T.cafe.next(next.at - total, T.cafe.things[next.id]) : T.cafe.all], () => app.open('cafe'), 'quiet chip')),
       h('nav', { class: 'row foot' },

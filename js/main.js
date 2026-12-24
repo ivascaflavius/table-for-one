@@ -21,7 +21,7 @@ import { loadPictures } from './shell/pictures.js';
 import * as Updates from './shell/updates.js';
 import { isGame, loadGame } from './games/index.js';
 import { createPlay } from './screens/play.js';
-import { screens } from './screens/screens.js';
+import { isEvening, screens } from './screens/screens.js';
 import { dialogs } from './screens/dialogs.js';
 
 const app = {
@@ -33,6 +33,7 @@ const app = {
 };
 
 let drawn = null; // the screen that was drawn last
+let light = null; // whether it was evening then
 let shown = null; // the dialog that was drawn last
 let opener = null; // what to give the focus back to when the dialogs close
 
@@ -43,13 +44,26 @@ function say(text) { document.getElementById('said').textContent = text; }
 
 const keyOf = (el) => el?.getAttribute('aria-label') || el?.textContent;
 
-function drawScreen(root) {
+/** Changes what's inside an element without touching what stays, so that it doesn't flicker. */
+function refill(el, children) {
+  const wanted = children.flat(Infinity).filter(Boolean);
+  for (const old of [...el.childNodes]) if (!wanted.includes(old)) old.remove();
+  let next = el.firstChild;
+  for (const child of wanted) { if (child === next) next = next.nextSibling; else el.insertBefore(child, next); }
+}
+
+function drawScreen(root, dialog) {
   if (app.screen === 'play') {
     if (root.firstElementChild !== app.play.el) root.replaceChildren(app.play.el);
     return;
   }
+  // What lies behind a dialog waits until it closes. Only the light changes at once.
+  if (dialog && drawn === app.screen && light === isEvening()) return;
+  light = isEvening();
   const place = drawn === app.screen ? root.querySelector('.scroll')?.scrollTop : 0;
-  root.replaceChildren(h('div', { class: `screen ${app.screen}`, tabindex: -1 }, screens[app.screen](app)));
+  const children = screens[app.screen](app);
+  if (drawn === app.screen && root.firstElementChild) refill(root.firstElementChild, children);
+  else root.replaceChildren(h('div', { class: `screen ${app.screen}`, tabindex: -1 }, children));
   const scroll = root.querySelector('.scroll');
   if (scroll && place) scroll.scrollTop = place;
 }
@@ -60,8 +74,16 @@ function drawDialog(overlay, dialog) {
   const same = dialog === shown;
   const place = same ? overlay.querySelector('.scroll').scrollTop : 0;
   const { title, body = [], end = [], kind = '' } = dialogs[dialog.name](app, dialog);
-  overlay.replaceChildren(h('div', { class: 'backdrop' }, h('div', { class: `sheet ${kind}${same ? ' steady' : ''}`, role: 'dialog', 'aria-modal': 'true', 'aria-label': title },
-    h('h2', {}, title), h('div', { class: 'scroll' }, body), h('div', { class: 'row end' }, end))));
+  const inside = [h('h2', {}, title), h('div', { class: 'scroll' }, body), h('div', { class: 'row end' }, end)];
+  const look = `sheet ${kind}${same ? ' steady' : ''}`;
+  if (same) {
+    const sheet = overlay.querySelector('.sheet');
+    sheet.className = look;
+    sheet.replaceChildren(...inside);
+  } else {
+    const sheet = h('div', { class: look, role: 'dialog', 'aria-modal': 'true', 'aria-label': title }, inside);
+    if (overlay.firstElementChild) overlay.firstElementChild.replaceChildren(sheet); else overlay.append(h('div', { class: 'backdrop' }, sheet));
+  }
   overlay.querySelector('.scroll').scrollTop = place;
 }
 
@@ -74,7 +96,7 @@ function render() {
   const wanted = keyOf(focused);
   if (dialog && !shown) opener = { el: focused, key: wanted };
 
-  drawScreen(root);
+  drawScreen(root, dialog);
   drawDialog(overlay, dialog);
   root.inert = !!dialog;
 
