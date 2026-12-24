@@ -335,6 +335,8 @@ Stars add things to the room, and they stay.
 10. **Settings:** language, theme, effects, music, Rock Paper Scissors on or off, how-to-play cards, install, and the table top and tunes once they've arrived
 11. **About:** the author, Dozen Duels, privacy, credits, license, version
 
+Settings, About, Records' backup and the list of what's in the café are full pages on the bare table, with a way back at the top. While one is open the café isn't drawn: on some phones it flickered through cards that lay over it. For the same reason a card appears at once, without fading or sliding in, and the weather is one canvas instead of an element for every flake.
+
 On every screen and dialog with more than fits, the title and the buttons stay in place and only the middle scrolls.
 
 ## 7. Technical design

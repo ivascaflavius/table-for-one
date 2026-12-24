@@ -1,6 +1,7 @@
 // dialogs.js
 // What opens on top of a screen. Each function returns { title, body, end }:
-// only the body scrolls. The last button of `end` gets the focus.
+// only the body scrolls. The last button of `end` gets the focus. With `page` it
+// fills the screen and has a way back instead of `end`.
 
 import { loadPictures } from '../shell/pictures.js';
 import { APP_VERSION } from '../version.js';
@@ -126,10 +127,10 @@ export const dialogs = {
   cafe: (app) => {
     const total = totalStars(getBook());
     return {
+      page: true,
       title: T.cafe.title,
       body: [h('p', { class: 'soft' }, T.cafe.note), h('ul', { class: 'arrivals' }, ARRIVALS.map(({ at, id }) => h('li', { class: hasArrived(id, total) ? 'here' : '' },
         thingPicture(id) || h('span'), h('span', {}, T.cafe.things[id]), icon(hasArrived(id, total) ? 'tick' : 'star'), h('small', {}, hasArrived(id, total) ? T.cafe.here : T.cafe.away(at)))))],
-      end: closing(app),
     };
   },
 
@@ -139,6 +140,7 @@ export const dialogs = {
     const set = (change) => { saveSettings(change); app.applyLook(); updateSound(); app.render(); };
     const yesNo = { true: T.on, false: T.off };
     return {
+      page: true,
       title: T.settings,
       body: [
         choices(T.language, LANGUAGES, language, (id) => { saveSettings({ language: id }); location.reload(); }),
@@ -151,18 +153,17 @@ export const dialogs = {
         choices(T.guidesSetting, yesNo, now.guides, (id) => set({ guides: id === 'true' })),
         Updates.canInstall() && button([icon('save'), T.install], () => (Updates.isApple() ? app.open('note', { title: T.install, text: T.installApple }) : Updates.install()), 'quiet'),
       ],
-      end: closing(app),
     };
   },
 
-  about: (app) => ({
+  about: () => ({
+    page: true,
     title: T.about,
     body: [
       h('p', {}, T.aboutPage.author),
       link('people', T.aboutPage.duels, `${SITE}/dozen-duels/`), link('person', T.aboutPage.profile, PROFILE), link('code', T.aboutPage.source, `${PROFILE}/table-for-one`),
       h('p', {}, T.aboutPage.privacy), h('p', {}, T.aboutPage.license), h('p', { class: 'soft' }, T.aboutPage.font), h('p', { class: 'soft' }, T.aboutPage.version(APP_VERSION)),
     ],
-    end: closing(app),
   }),
 
   backup(app, dialog) {
@@ -176,6 +177,7 @@ export const dialogs = {
     const file = h('input', { type: 'file', accept: '.json,application/json,text/plain', class: 'hidden', tabindex: -1, onchange: async (e) => { if (e.target.files[0]) restore(await e.target.files[0].text()); } });
     const pasted = h('textarea', { rows: 2, 'aria-label': T.recordsPage.paste, placeholder: T.recordsPage.paste });
     return {
+      page: true,
       title: T.recordsPage.backup,
       body: [
         h('p', { class: 'soft' }, T.recordsPage.backupNote),
@@ -192,7 +194,6 @@ export const dialogs = {
         pasted, button([icon('paste'), T.recordsPage.restorePasted], () => restore(pasted.value), 'quiet'),
         dialog.said && h('p', { class: 'good', role: 'status' }, dialog.said),
       ],
-      end: closing(app),
     };
   },
 };

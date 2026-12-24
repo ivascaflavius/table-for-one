@@ -64,12 +64,13 @@ export const screens = {
       theCafe({ stars: total, day: today(), evening: isEvening(), fresh }),
       h('div', { class: 'scroll' }, h('div', { class: 'tiles' }, todayCard(app), LIST.map((game) => tile(app, game))),
         button([icon('star'), next ? T.cafe.next(next.at - total, T.cafe.things[next.id]) : T.cafe.all], () => app.open('cafe'), 'quiet chip')),
-      h('nav', { class: 'row foot' },
+      h('nav', { class: 'foot' },
         // Only here, so an update never interrupts anything.
-        Updates.updateReady() && button([icon('again'), T.update], async () => { if (!await Updates.switchToUpdate()) app.open('note', { title: T.update, text: T.otherTab }); }),
-        button([icon('book'), T.records], () => app.go('records'), 'quiet'),
-        button([icon('gear'), T.settings], () => app.open('settings'), 'quiet'),
-        button([icon('info'), T.about], () => app.open('about'), 'quiet')),
+        Updates.updateReady() && h('div', { class: 'row' }, button([icon('again'), T.update], async () => { if (!await Updates.switchToUpdate()) app.open('note', { title: T.update, text: T.otherTab }); })),
+        h('div', { class: 'row' },
+          button([icon('book'), T.records], () => app.go('records'), 'quiet'),
+          button([icon('gear'), T.settings], () => app.open('settings'), 'quiet'),
+          button([icon('info'), T.about], () => app.open('about'), 'quiet'))),
     ];
   },
 

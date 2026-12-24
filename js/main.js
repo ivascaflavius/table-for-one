@@ -6,6 +6,7 @@ import { APP_VERSION } from './version.js';
 import { T, language } from './text.js';
 import { getSettings } from './shell/settings.js';
 import { h } from './shell/dom.js';
+import { icon } from './shell/icons.js';
 import { createNavigation } from './shell/navigation.js';
 import { keepAwake, preventAccidents, watchTouches } from './shell/phone.js';
 import { playSound, setMusic, startAudio } from './shell/audio.js';
@@ -73,9 +74,13 @@ function drawDialog(overlay, dialog) {
   // The same dialog drawn again, after a choice: stay where the reader was.
   const same = dialog === shown;
   const place = same ? overlay.querySelector('.scroll').scrollTop : 0;
-  const { title, body = [], end = [], kind = '' } = dialogs[dialog.name](app, dialog);
-  const inside = [h('h2', {}, title), h('div', { class: 'scroll' }, body), h('div', { class: 'row end' }, end)];
-  const look = `sheet ${kind}${same ? ' steady' : ''}`;
+  const { title, body = [], end = [], kind = '', page = false } = dialogs[dialog.name](app, dialog);
+  // A page takes the whole screen, on the bare table. Anything else is a card on top.
+  const inside = page ? [
+    h('header', { class: 'bar end' }, h('span', { class: 'round' }), h('h1', {}, title), h('button', { type: 'button', class: 'btn quiet round', 'aria-label': T.back, onclick: app.close }, icon('back'))),
+    h('div', { class: 'scroll' }, h('div', { class: 'paper' }, body)),
+  ] : [h('h2', {}, title), h('div', { class: 'scroll' }, body), h('div', { class: 'row end' }, end)];
+  const look = `sheet ${kind}${page ? ' page' : ''}${same ? ' steady' : ''}`;
   if (same) {
     const sheet = overlay.querySelector('.sheet');
     sheet.className = look;
@@ -99,6 +104,8 @@ function render() {
   drawScreen(root, dialog);
   drawDialog(overlay, dialog);
   root.inert = !!dialog;
+  // What a page covers isn't drawn at all, so that it can't shine through.
+  root.classList.toggle('covered', !!overlay.querySelector('.page'));
 
   // Redrawing replaces the button that was just used, so hand the focus on.
   if (dialog) {
