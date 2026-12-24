@@ -10,7 +10,7 @@ import { LEVELS } from '../shell/round.js';
 import { GAMES, MOST_STARS, lineOf, starsOf, totalStars } from '../shell/records.js';
 import { DAILY_LEVEL, gameOn, insteadOn, monthGrid, today } from '../shell/daily.js';
 import { load, store } from '../shell/save.js';
-import { getSettings } from '../shell/settings.js';
+import { getSettings, saveSettings } from '../shell/settings.js';
 import { playSound } from '../shell/audio.js';
 import * as Updates from '../shell/updates.js';
 import { LIST, isGame, ready } from '../games/index.js';
@@ -51,6 +51,11 @@ function theCafe(options) {
   return room.el;
 }
 
+// Samsung Internet's dark mode recolours the page, and a page can't tell when it
+// does. So everybody there gets this note, until they put it away.
+const coloursNote = (app) => /SamsungBrowser/.test(navigator.userAgent) && getSettings().coloursNote && h('div', { class: 'paper remark' },
+  h('p', {}, h('b', {}, T.colours.title), ' ', T.colours.text), h('div', { class: 'row' }, button([icon('tick'), T.gotIt], () => { saveSettings({ coloursNote: false }); app.render(); }, 'quiet small')));
+
 let calendar = null; // the month being looked at: [year, month]
 
 export const screens = {
@@ -62,7 +67,7 @@ export const screens = {
     return [
       h('h1', { class: 'hidden' }, T.title),
       theCafe({ stars: total, day: today(), evening: isEvening(), fresh }),
-      h('div', { class: 'scroll' }, h('div', { class: 'tiles' }, todayCard(app), LIST.map((game) => tile(app, game))),
+      h('div', { class: 'scroll' }, coloursNote(app), h('div', { class: 'tiles' }, todayCard(app), LIST.map((game) => tile(app, game))),
         button([icon('star'), next ? T.cafe.next(next.at - total, T.cafe.things[next.id]) : T.cafe.all], () => app.open('cafe'), 'quiet chip')),
       h('nav', { class: 'foot' },
         // Only here, so an update never interrupts anything.

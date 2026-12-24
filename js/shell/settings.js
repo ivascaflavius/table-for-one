@@ -10,6 +10,7 @@ const DEFAULTS = {
   tableTop: 'wood', // wood | cloth, once it has arrived
   throws: true, // Rock Paper Scissors decides who starts
   guides: true, // show how to play before the first round of each game
+  coloursNote: true, // the note about Samsung Internet's dark mode, until it's dismissed
 };
 
 const saved = load('settings', {});
