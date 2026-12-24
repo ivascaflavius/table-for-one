@@ -10,6 +10,8 @@
 const BUILD = 'dev';
 const PREFIX = 'table-for-one-'; // other apps share this github.io address, and so the same cache storage
 const CACHE = PREFIX + BUILD;
+const PICTURES = PREFIX + 'pictures'; // the large ones, kept from one build to the next
+const isPicture = (url) => /\/pictures\/[a-z]+\.webp$/.test(new URL(url).pathname);
 
 const FILES = [
   './',
@@ -21,11 +23,29 @@ const FILES = [
   'icons/icon-180.png',
   'icons/icon-192.png',
   'icons/icon-512.png',
+  'js/games/dont-spill/index.js',
+  'js/games/dont-spill/make.js',
+  'js/games/dont-spill/reason.js',
+  'js/games/dont-spill/rules.js',
+  'js/games/dont-spill/view.js',
   'js/games/index.js',
+  'js/games/jigsaw/album.js',
+  'js/games/jigsaw/cut.js',
+  'js/games/jigsaw/index.js',
+  'js/games/jigsaw/photos.js',
+  'js/games/jigsaw/rules.js',
+  'js/games/jigsaw/view.js',
   'js/games/memory/index.js',
   'js/games/memory/motifs.js',
   'js/games/memory/rules.js',
   'js/games/memory/view.js',
+  'js/games/sliding-blocks/drawers.js',
+  'js/games/sliding-blocks/index.js',
+  'js/games/sliding-blocks/rules.js',
+  'js/games/sliding-blocks/view.js',
+  'js/games/small-change/index.js',
+  'js/games/small-change/rules.js',
+  'js/games/small-change/view.js',
   'js/games/steam-pipes/index.js',
   'js/games/steam-pipes/make.js',
   'js/games/steam-pipes/rules.js',
@@ -78,7 +98,7 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(caches.keys()
-    .then((names) => Promise.all(names.filter((name) => name.startsWith(PREFIX) && name !== CACHE).map((name) => caches.delete(name))))
+    .then((names) => Promise.all(names.filter((name) => name.startsWith(PREFIX) && name !== CACHE && name !== PICTURES).map((name) => caches.delete(name))))
     .then(() => self.clients.claim()));
 });
 
@@ -95,6 +115,16 @@ self.addEventListener('message', (event) => {
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET' || !request.url.startsWith(self.registration.scope)) return; // other sites are never saved
+  if (isPicture(request.url)) {
+    event.respondWith(caches.open(PICTURES).then(async (cache) => {
+      const saved = await cache.match(request);
+      if (saved) return saved;
+      const fresh = await fetch(request);
+      if (fresh.ok) await cache.put(request, fresh.clone()).catch(() => {}); // no room left: it still shows
+      return fresh;
+    }));
+    return;
+  }
   event.respondWith(caches.open(CACHE)
     .then((cache) => cache.match(request.mode === 'navigate' ? './' : request, { ignoreSearch: true }))
     .then((saved) => saved || fetch(request)));

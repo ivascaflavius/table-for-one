@@ -99,6 +99,8 @@ export const dialogs = {
     end: [button(T.cancel, app.close, 'quiet'), button(yes, () => { app.close(); act(); })],
   }),
   note: (app, { title = T.title, text }) => ({ title, body: [h('p', {}, text)], end: closing(app) }),
+  // A list a game brings itself: the drawers, the album.
+  list: (app, { title, items }) => ({ kind: 'tall', title, body: items(), end: closing(app) }),
   wait: (app) => ({ title: T.title, body: [h('p', {}, T.g.jigsaw.loading)], end: closing(app, T.cancel) }),
 
   invited: (app, { game, link: from, fits }) => ({

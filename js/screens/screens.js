@@ -12,7 +12,7 @@ import { DAILY_LEVEL, gameOn, insteadOn, monthGrid, today } from '../shell/daily
 import { load, store } from '../shell/save.js';
 import { playSound } from '../shell/audio.js';
 import * as Updates from '../shell/updates.js';
-import { LIST, isGame } from '../games/index.js';
+import { LIST, isGame, ready } from '../games/index.js';
 
 export function bestText(id, line) {
   if (!line.rounds) return T.best.none;
@@ -76,7 +76,7 @@ export const screens = {
           return h('button', { type: 'button', class: 'level', 'aria-pressed': String(n === level), onclick: () => { store(`level.${id}`, n); app.render(); } },
             cupIcon(n), h('span', { class: 'what' }, h('b', {}, T.levels[n]), h('small', {}, t.levels[n]), h('small', { class: 'best' }, bestText(id, line))), stars(line.stars), h('span', { class: 'hidden' }, T.stars(line.stars)));
         })),
-        extras(app, id, level),
+        ready[id]?.extras?.(app, level),
         button(T.how, () => app.open('how', { id }), 'quiet')),
       h('div', { class: 'row foot' },
         open ? [button(T.newRound, start, 'quiet'), button([icon('play'), T.carryOn, h('small', {}, T.levels[open.level])], () => app.continueRound(id))] : button([icon('play'), T.play], start, 'big')),
@@ -125,8 +125,3 @@ export const screens = {
     ];
   },
 };
-
-// What only some games have on their page: the album, the drawers.
-const EXTRAS = {};
-export function extras(app, id, level) { return EXTRAS[id]?.(app, level) || null; }
-export const addExtras = (id, make) => { EXTRAS[id] = make; };

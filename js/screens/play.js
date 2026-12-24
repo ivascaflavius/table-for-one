@@ -58,10 +58,10 @@ export function createPlay({ game, round: begun, level, onSave, onOver, onPause,
 
   function act(move, extra) {
     if (over || paused) return false;
+    clock();
     const before = state;
     const next = play(game, round, state, move);
     if (next.state === state) return false;
-    clock();
     ({ round, state } = next);
     if (extra?.hint) round = { ...round, hints: round.hints + 1 };
     const sound = game.soundFor?.(before, state, move);

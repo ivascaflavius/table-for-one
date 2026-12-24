@@ -12,7 +12,7 @@ import { playSound, setMusic, startAudio } from './shell/audio.js';
 import { marble } from './shell/marble.js';
 import { arrivedBetween } from './shell/cafe.js';
 import { createRound, isValidRound } from './shell/round.js';
-import { pictureOf, totalStars } from './shell/records.js';
+import { totalStars } from './shell/records.js';
 import { finishRound, getBook, loadRound, saveBook, saveRound } from './shell/profile.js';
 import { newSeed } from './shell/rng.js';
 import { DAILY_LEVEL, seedOn, today } from './shell/daily.js';
@@ -116,7 +116,12 @@ function savedRound(id) {
   return round && round.game === id ? round : null;
 }
 
-function openGame(id) { app.game = id; store('lastGame', id); go('game'); }
+function openGame(id) {
+  app.game = id;
+  go('game');
+  // Some pages show more once the game itself has arrived.
+  loadGame(id).then((game) => { if (game.extras && app.screen === 'game' && app.game === id) render(); }, () => {});
+}
 
 async function show(game, round) {
   if (game.prepare) {
@@ -180,11 +185,8 @@ function over(game, round, state, result) {
 }
 
 const newBoard = (round, options = {}) => ({ level: round.level, options, sure: true });
-/** Another round of the same kind; a jigsaw keeps its picture. */
-function again({ game, round, result }) {
-  const seed = game.id === 'jigsaw' ? `${pictureOf(round.seed)}-${newSeed()}` : null;
-  startRound(game.id, { ...newBoard(round, game.againOptions?.(round, result)), seed });
-}
+/** Another round of the same kind. */
+function again({ game, round, result }) { startRound(game.id, newBoard(round, game.againOptions?.(round, result))); }
 function restart() {
   const { round } = app.play;
   loadGame(round.game).then((game) => show(game, { ...round, moves: [], hints: 0, undone: 0, ms: 0 }));
@@ -232,6 +234,15 @@ document.addEventListener('keydown', (e) => {
   else if (app.screen === 'play') open('pause');
   else if (app.screen !== 'menu') go('menu');
 });
+// The large pictures arrive quietly, for playing offline: only once the jigsaw
+// has been opened or the game is installed, and not on a connection that saves data.
+setTimeout(async () => {
+  const wanted = Updates.isInstalled() || getBook().guides.includes('jigsaw');
+  if (!wanted || navigator.connection?.saveData || !navigator.serviceWorker?.controller) return;
+  const { PICTURES, large } = await import('./games/jigsaw/album.js');
+  for (const picture of PICTURES) await fetch(large(picture)).catch(() => {});
+}, 8000);
+
 Updates.startUpdates(() => { if (app.screen === 'menu' && !app.dialogs.length) render(); });
 
 // A link from somebody else: straight to their board, and out of the address.

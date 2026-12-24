@@ -48,7 +48,7 @@ const EMBLEMS = {
 export const emblem = (game) => draw(`<svg class="emblem" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="${INK}" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round">${EMBLEMS[game]}</svg>`);
 
 // A cup that's fuller for a stronger level.
-export const cupIcon = (level) => draw(`<svg class="cup" viewBox="0 0 48 40" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M34 14h4a6 6 0 0 1 0 12h-5" fill="none" stroke="${INK}" stroke-width="2.200"/><path d="M8 9h27v10a12 12 0 0 1-12 12h-3A12 12 0 0 1 8 19z" fill="#fffaf0"/><path d="${['M9.500 23h24a12 12 0 0 1-10.500 8h-3a12 12 0 0 1-10.500-8z', 'M8 17h27v2a12 12 0 0 1-12 12h-3A12 12 0 0 1 8 19z', 'M8 11h27v8a12 12 0 0 1-12 12h-3A12 12 0 0 1 8 19z'][level]}" fill="${['#c79a66', '#94603a', '#4c2c1b'][level]}"/><path d="M8 9h27v10a12 12 0 0 1-12 12h-3A12 12 0 0 1 8 19zM5 36h33" fill="none" stroke="${INK}" stroke-width="2.200"/></svg>`);
+export const cupIcon = (level) => draw(`<svg class="cup" viewBox="0 0 48 40" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M34 14h4a6 6 0 0 1 0 12h-5" fill="none" stroke="currentColor" stroke-width="2.200"/><path d="M8 9h27v10a12 12 0 0 1-12 12h-3A12 12 0 0 1 8 19z" fill="#fffaf0"/><path d="${['M9.500 23h24a12 12 0 0 1-10.500 8h-3a12 12 0 0 1-10.500-8z', 'M8 17h27v2a12 12 0 0 1-12 12h-3A12 12 0 0 1 8 19z', 'M8 11h27v8a12 12 0 0 1-12 12h-3A12 12 0 0 1 8 19z'][level]}" fill="${['#c79a66', '#94603a', '#4c2c1b'][level]}"/><path d="M8 9h27v10a12 12 0 0 1-12 12h-3A12 12 0 0 1 8 19zM5 36h33" fill="none" stroke="currentColor" stroke-width="2.200"/></svg>`);
 
 export function stars(n, of = 3) {
   const box = draw('<span class="stars" aria-hidden="true"></span>');
