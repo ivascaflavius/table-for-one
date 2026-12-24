@@ -7,6 +7,8 @@ export const LIST = [
   { id: 'blocks', load: () => import('./sliding-blocks/index.js') },
   { id: 'change', load: () => import('./small-change/index.js') },
   { id: 'memory', load: () => import('./memory/index.js') },
+  { id: 'noughts', load: () => import('./tic-tac-toe/index.js') },
+  { id: 'four', load: () => import('./four-in-a-row/index.js') },
 ];
 
 const loaded = {};

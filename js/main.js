@@ -186,7 +186,7 @@ function over(game, round, state, result) {
 
 const newBoard = (round, options = {}) => ({ level: round.level, options, sure: true });
 /** Another round of the same kind. */
-function again({ game, round, result }) { startRound(game.id, newBoard(round, game.againOptions?.(round, result))); }
+function again({ game, round, result, state }) { startRound(game.id, newBoard(round, game.againOptions?.(round, result, state))); }
 function restart() {
   const { round } = app.play;
   loadGame(round.game).then((game) => show(game, { ...round, moves: [], hints: 0, undone: 0, ms: 0 }));
