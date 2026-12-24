@@ -307,6 +307,11 @@ textarea { width: 100%; font: inherit; color: var(--ink); background: var(--back
 .column.aim { filter: brightness(1.14); } .four.over .hole:not(.line) .disc { opacity: .45; } .four .line .disc { animation: hop .5s ease-in-out 2; }
 @keyframes drop { from { transform: translateY(calc(var(--from) * -115%)); } } @keyframes settle { 40% { transform: translateY(-9%); } }
 
+/* How to play */
+.stage { width: 100%; height: min(300px, 40dvh); } .demo { position: relative; width: 100%; height: 100%; display: flex; pointer-events: none; }
+.demo .waiter, .demo .goal-row { display: none; } .demo .versus, .demo .with-goals { grid-template: minmax(0, 1fr) / minmax(0, 1fr); } .demo .change { --cell: min((100cqh - 24px) / var(--rows), 96px); }
+.finger { position: absolute; left: -17px; top: -17px; width: 34px; height: 34px; border-radius: 50%; background: rgb(255 255 255 / .5); border: 3px solid #fff; box-shadow: 0 0 0 2px #2e211a, 0 3px 8px rgb(0 0 0 / .4); opacity: 0; transition: transform .45s ease-in-out, opacity .2s; z-index: 4; } .finger.there { opacity: 1; } .finger::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: #fff; transform: scale(.3); transition: transform .12s; } .finger.press::after { transform: scale(1); }
+
 /* ---------------------------------------------------------------- sizes */
 @media (min-width: 700px) {
   .backdrop { align-items: center; } .sheet { border-radius: 20px; border: 3px solid var(--brass); }
@@ -321,6 +326,7 @@ textarea { width: 100%; font: inherit; color: var(--ink); background: var(--back
   .play { max-width: none; display: grid; grid-template: auto auto 1fr / 1fr 210px; column-gap: 12px; padding: 6px 10px; }
   .play .table { grid-area: 1 / 1 / 4 / 2; height: 100%; } .play .bar { flex-direction: column; align-items: flex-start; gap: 2px; padding: 4px 0 0; } .status { text-align: left; } .message { height: auto; min-height: 2.7em; place-content: start; text-align: left; padding: 6px 0; }
   .versus { grid-template: 1fr / 118px minmax(0, 1fr); align-items: center; } .place { height: 100%; } .waiter { flex-direction: column; } .words::before { display: none; } .words { text-align: center; font-size: .9rem; } .throw { gap: 4px; }
+  .sheet.how .scroll { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 14px; } .stage { height: min(220px, 56dvh); }
   .tools { flex-wrap: wrap; align-content: flex-end; align-items: flex-end; } .btn.tool { flex: 1 1 64px; }
   .game .scroll, .today .scroll, .records .scroll { max-width: 640px; } .intro .emblem { display: none; }
   .bar { padding-top: 4px; } .foot { padding: 4px 12px 8px; } .sheet { max-width: 560px; padding-top: 12px; gap: 6px; } .sheet h2 { font-size: 1.2rem; }

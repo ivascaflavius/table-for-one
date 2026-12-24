@@ -4,6 +4,7 @@ import { getSettings } from '../../shell/settings.js';
 import { REVEAL_MS } from '../../shell/throw-view.js';
 import { rematchOptions, startOptions } from '../../shell/versus.js';
 import { chooseCell } from './ai.js';
+import { demo } from './demo.js';
 import { create, reduce, result, undoTo } from './rules.js';
 import { RECAP_MS, mount } from './view.js';
 
@@ -11,6 +12,7 @@ const t = T.g.noughts;
 export default {
   id: 'noughts',
   makerVersion: 1,
+  demo,
   create,
   reduce,
   result,

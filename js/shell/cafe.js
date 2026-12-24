@@ -65,7 +65,7 @@ const THINGS = {
 };
 
 const CAT = `<g class="cat" role="button" tabindex="0"><g class="body"><path d="M452 304c8 2 22 0 24-8" fill="none" stroke="#d9803a" stroke-width="9" class="tail"/><path d="M366 308c-4-26 12-40 44-40s50 14 50 40z" fill="#d9803a"/><path d="M414 269c2 7 2 12-1 18M430 271c3 7 3 13 0 19M445 278c2 6 2 11 0 16" fill="none" stroke="#a8561f" stroke-width="3.500"/></g>
-  <g class="head"><path d="M358 268l3-22 15 10h12l15-10 3 22c3 16-8 25-24 25s-27-9-24-25z" fill="#e08d45"/><path d="M364 252l1 9M400 252l-1 9" stroke="#f4c9a0" stroke-width="3"/><path d="M379 256v9M386 256v9" stroke="#a8561f"/><path d="M370 283c5 7 19 7 24 0-3-5-21-5-24 0z" fill="#fbeedd" stroke="none"/><path d="M379 278h6l-3 3.500zM382 281.500v3" fill="#a8382c"/><path d="M354 278l12 2M355 286l11-1M410 278l-12 2M409 286l-11-1" stroke-width="1.200"/>
+  <g class="head"><path d="M358 268l3-22 15 10h12l15-10 3 22c3 16-8 25-24 25s-27-9-24-25z" fill="#e08d45"/><path d="M364 252l1 9M400 252l-1 9" stroke="#f4c9a0" stroke-width="3"/><path d="M379 256v9M386 256v9" stroke="#a8561f"/><ellipse cx="377" cy="283" rx="6.500" ry="4.500" fill="#fbeedd" stroke="none"/><ellipse cx="387" cy="283" rx="6.500" ry="4.500" fill="#fbeedd" stroke="none"/><path d="M379 278h6l-3 3.500z" fill="#a8382c" stroke-width="1"/><path d="M382 282v2c-1 2.500-4 2.500-5 1M382 284c1 2.500 4 2.500 5 1" fill="none" stroke-width="1.300"/><path d="M354 278l12 2M355 286l11-1M410 278l-12 2M409 286l-11-1" stroke-width="1.200"/>
   <g class="asleep"><path d="M367 272c3 3 6 3 9 0M388 272c3 3 6 3 9 0" fill="none"/></g><g class="awake"><ellipse cx="371.500" cy="271" rx="4.500" ry="5" fill="#d9e08a"/><ellipse cx="392.500" cy="271" rx="4.500" ry="5" fill="#d9e08a"/><g class="eyes"><ellipse cx="371.500" cy="271" rx="1.700" ry="4" fill="#2e211a" stroke="none"/><ellipse cx="392.500" cy="271" rx="1.700" ry="4" fill="#2e211a" stroke="none"/></g></g></g></g>`;
 
 /** onCat() when it's stroked. `fresh` lists things to bring in with a little flourish. */
@@ -81,7 +81,7 @@ export function cafe({ stars, day, fresh = [], onCat = () => {} }) {
     <path d="M290 168q55-9 97 0M510 168q-55-9-97 0" class="flourish"/><circle cx="400" cy="168" r="3" class="flourish"/>
     <path d="M215 196h370v40H215z" class="lace"/><path d="M215 236${Array.from({ length: 18 }, () => 'q10.300-13 20.560 0').join('')}" class="lace-edge"/><path d="M208 195h384" stroke="#8c6a26" stroke-width="6"/><path d="M208 194h384" stroke="#e3c06a" stroke-width="2"/>
     <path d="M206 4h388v242H206zM217 15v220h366V15z" class="frame" fill-rule="evenodd"/><path d="M196 238h408v13H196z" class="frame"/>
-    <g class="counter"><path d="M46 287h164v80H46zM606 287h148v80H606z"/><path d="M38 280h180v9H38zM598 280h164v9H598z"/><path d="M64 304h56v60H64zM136 304h56v60h-56zM624 304h48v60h-48zM688 304h48v60h-48z" fill="none"/></g>
+    <g class="counter"><path d="M46 287h164v31H46zM606 287h148v31H606z"/><path d="M38 280h180v9H38zM598 280h164v9H598z"/><path d="M64 318v-16h56v16M136 318v-16h56v16M624 318v-16h48v16M688 318v-16h48v16" fill="none"/></g>
     ${has('machine') ? '' : '<g class="cups"><path d="M92 280v-14h24v14zM124 280v-14h24v14zM108 266v-14h24v14z" fill="#fffaf0"/></g>'}
     ${has('gramophone') ? '' : '<g><path d="M640 280v-22h34v22z" fill="#5d7466"/><path d="M645 258v-9h24v9z" fill="#a8382c"/><path d="M690 280c-8-20 0-30 6-44 6 14 14 24 6 44z" fill="#7fa3a8"/></g>'}
     ${thing('clocks')}${thing('machine')}${thing('gramophone')}${thing('plant')}
@@ -103,6 +103,7 @@ export function cafe({ stars, day, fresh = [], onCat = () => {} }) {
     let nap = null;
     const wake = (ms) => { cat.classList.add('up'); clearTimeout(nap); nap = setTimeout(() => cat.classList.remove('up'), ms); };
     const stroke = () => { wake(5000); cat.classList.remove('purr'); cat.getBoundingClientRect(); cat.classList.add('purr'); onCat(); };
+    cat.addEventListener('pointerdown', (e) => e.preventDefault()); // no focus frame around it after a tap
     cat.addEventListener('click', stroke);
     cat.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); stroke(); } });
     // Its eyes follow the pointer while it's awake.

@@ -13,7 +13,9 @@ import { ARRIVALS, hasArrived } from '../shell/cafe.js';
 import { playSound, updateSound } from '../shell/audio.js';
 import { linkFor, send } from '../shell/share.js';
 import { readBackup, writeBackup } from '../shell/backup.js';
+import { createDemo } from '../shell/demo.js';
 import * as Updates from '../shell/updates.js';
+import { loadGame } from '../games/index.js';
 
 const PROFILE = 'https://github.com/ivascaflavius';
 const SITE = 'https://ivascaflavius.github.io';
@@ -45,8 +47,12 @@ async function shareRound(app, dialog) {
   return state;
 }
 
+// The game's code may still be on its way: the words are there at once, and the
+// moving picture joins them.
 function howBody(id) {
-  return [h('ol', { class: 'steps' }, T.g[id].how.map((line) => h('li', {}, line)))];
+  const stage = h('div', { class: 'stage' });
+  loadGame(id).then(async (game) => { await game.prepareDemo?.(); if (stage.isConnected) stage.replaceChildren(createDemo(game)); }).catch(() => {});
+  return [stage, h('ol', { class: 'steps' }, T.g[id].how.map((line) => h('li', {}, line)))];
 }
 
 export const dialogs = {

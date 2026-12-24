@@ -1,4 +1,5 @@
 import { T } from '../../text.js';
+import { demo } from './demo.js';
 import { create } from './make.js';
 import { hint, reduce, result } from './rules.js';
 import { mount } from './view.js';
@@ -7,6 +8,7 @@ const t = T.g.pipes;
 export default {
   id: 'pipes',
   makerVersion: 1,
+  demo,
   create,
   reduce,
   result,

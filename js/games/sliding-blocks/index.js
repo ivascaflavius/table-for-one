@@ -4,6 +4,7 @@ import { icon } from '../../shell/icons.js';
 import { getBook } from '../../shell/profile.js';
 import { randomFrom } from '../../shell/rng.js';
 import { DRAWERS } from './drawers.js';
+import { demo } from './demo.js';
 import { create, hint, isValidSeed, reduce, result } from './rules.js';
 import { mount } from './view.js';
 
@@ -19,6 +20,7 @@ export function nextSeed({ level, book, last = null, random = Math.random }) {
 export default {
   id: 'blocks',
   makerVersion: 1,
+  demo,
   create,
   reduce,
   result,

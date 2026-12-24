@@ -1,4 +1,5 @@
 import { T } from '../../text.js';
+import { demo } from './demo.js';
 import { create, goalsReached, reduce, result, total } from './rules.js';
 import { mount } from './view.js';
 
@@ -6,6 +7,7 @@ const t = T.g.change;
 export default {
   id: 'change',
   makerVersion: 1,
+  demo,
   create,
   reduce,
   result,

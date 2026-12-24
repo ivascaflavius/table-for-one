@@ -6,11 +6,20 @@ import { newSeed as newCut, pickOne, randomFrom } from '../../shell/rng.js';
 import { load, store } from '../../shell/save.js';
 import { PICTURES, large, small } from './album.js';
 import { MOST, addPhoto, ownPhotos, readPhotos, removePhoto } from './photos.js';
+import { demo } from './demo.js';
 import { compact, create, hint, isOwn, isValidSeed, pictureIn, reduce, result } from './rules.js';
 import { mount } from './view.js';
 
 const t = T.g.jigsaw;
 let image = null; // the picture of the round being played
+let example = null; // the one in how to play
+async function prepareDemo() {
+  if (example) return;
+  const next = new Image();
+  next.src = small('harbour');
+  await next.decode();
+  example = next;
+}
 const ready = readPhotos();
 
 export const srcOf = (picture, size = large) => (isOwn(picture) ? ownPhotos().find(({ id }) => id === picture)?.url : size(picture));
@@ -66,6 +75,7 @@ function album(app) {
 export default {
   id: 'jigsaw',
   makerVersion: 1,
+  demo: { ...demo, image: () => example },
   create,
   reduce,
   result,
@@ -74,6 +84,7 @@ export default {
   isValidSeed,
   nextSeed,
   prepare,
+  prepareDemo,
   hintMoves: true,
   hintText: () => t.hint,
   dailySeed: (day) => `${pickOne(PICTURES, randomFrom(`picture ${day}`))}-d${day.replaceAll('-', '')}`,

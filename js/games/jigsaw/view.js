@@ -119,7 +119,7 @@ export function mount(root, { onMove, tell, say, ask, state: first, image }) {
     if (state.ghost) { ctx.globalAlpha = 0.26; ctx.drawImage(image, x, y, boardW, boardH); ctx.globalAlpha = 1; }
 
     state.pieces.forEach((p, i) => {
-      if (!p.placed) return;
+      if (!p.placed || moving.get(i)?.slow) return;
       let { x: px, y: py } = middle(homeOf(state, i));
       const from = moving.get(i);
       if (from) {
@@ -169,6 +169,15 @@ export function mount(root, { onMove, tell, say, ask, state: first, image }) {
         put(i, at.x, at.y, lay.small, 2);
       });
       ctx.restore();
+    }
+    for (const [i, from] of moving) {
+      if (!from.slow || !state.pieces[i].placed) continue;
+      const to = middle(homeOf(state, i));
+      const part = Math.min(1, (now - from.since) / 380);
+      const ease = 1 - (1 - part) ** 3;
+      put(i, from.x + (to.x - from.x) * ease, from.y + (to.y - from.y) * ease, lay.small + (1 - lay.small) * ease, 8 * (1 - part));
+      if (part >= 1) moving.delete(i);
+      more = true;
     }
     if (keys && chosen !== null) {
       ctx.strokeStyle = '#ffe7a3';
@@ -320,6 +329,12 @@ export function mount(root, { onMove, tell, say, ask, state: first, image }) {
   function update(next) {
     const placed = next.pieces.findIndex((p, i) => p.placed && !state.pieces[i].placed);
     if (placed >= 0 && next !== state) { glow = calm() ? null : { piece: placed, until: performance.now() + 450 }; if (chosen === placed) chosen = null; }
+    // One that wasn't dragged, but placed by a hint: let it glide out of the tray.
+    if (placed >= 0 && next !== state && lay && !calm() && !moving.has(placed)) {
+      const n = inTray().indexOf(placed);
+      const from = state.pieces[placed].at ? middle(state.pieces[placed].at) : n < 0 ? null : slotAt(n);
+      if (from) moving.set(placed, { ...from, since: performance.now(), slow: true });
+    }
     state = next;
     ghostButton.disabled = state.ghost;
     // Once only inner pieces are left, showing the edges would show nothing.
@@ -331,6 +346,13 @@ export function mount(root, { onMove, tell, say, ask, state: first, image }) {
   return {
     update,
     tools: [edgeButton, ghostButton, lookButton],
+    /** Where a piece goes, for the finger in how to play. */
+    spot(move) {
+      if (!lay) return canvas;
+      const box = canvas.getBoundingClientRect();
+      const at = middle(homeOf(state, move.piece));
+      return { left: box.left + at.x, top: box.top + at.y, width: 0, height: 0 };
+    },
     finish() { finished = performance.now(); look.hidden = true; tell('', 0); draw(); return 1700; },
     destroy() { cancelAnimationFrame(frame); stop(); dark.removeEventListener('change', draw); },
   };

@@ -1,4 +1,5 @@
 import { T } from '../../text.js';
+import { demo } from './demo.js';
 import { create, reduce, result } from './rules.js';
 import { mount } from './view.js';
 
@@ -6,6 +7,7 @@ const t = T.g.memory;
 export default {
   id: 'memory',
   makerVersion: 1,
+  demo,
   create,
   reduce,
   result,
