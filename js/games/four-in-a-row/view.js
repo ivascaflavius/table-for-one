@@ -13,7 +13,7 @@ export function mount(root, ctx) {
   let press = null;
   const cells = Array.from({ length: COLS * ROWS }, () => h('span', { class: 'hole' }));
   const columns = Array.from({ length: COLS }, (_, col) => h('button', { type: 'button', class: 'column', tabindex: col === 3 ? 0 : -1 }, Array.from({ length: ROWS }, (__, row) => cells[row * COLS + col])));
-  const board = h('div', { class: 'board felt four', style: `--cols:${COLS};--rows:${ROWS}` }, columns);
+  const board = h('div', { class: 'board four', style: `--cols:${COLS};--rows:${ROWS}` }, columns, h('div', { class: 'front' }));
   const versus = createVersus(root, board, ctx);
 
   const mine = () => state.phase === 'play' && state.turn === 'you';

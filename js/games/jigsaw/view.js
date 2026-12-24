@@ -9,7 +9,7 @@ import { homeOf, isEdge } from './rules.js';
 const ROOM = 0.32; // how much of a piece its knobs may stick out
 const QUARTER = Math.PI / 2;
 
-export function mount(root, { onMove, tell, say, ask, state: first, image }) {
+export function mount(root, { onMove, tell, say, ask, state: first, image, materials }) {
   const t = T.g.jigsaw;
   const canvas = h('canvas', { class: 'jigsaw', tabindex: 0, role: 'application', 'aria-label': t.board });
   const look = h('button', { type: 'button', class: 'look', hidden: true, 'aria-label': T.close, onclick: () => { look.hidden = true; } });
@@ -40,15 +40,17 @@ export function mount(root, { onMove, tell, say, ask, state: first, image }) {
     if (!width || !height) return;
     const side = width > height;
     const tray = Math.round(Math.max(76, Math.min(150, (side ? width : height) * 0.2)));
-    const [roomW, roomH] = [side ? width - tray - 22 : width - 12, side ? height - 12 : height - tray - 20];
+    const rim = Math.round(Math.max(9, Math.min(20, Math.min(width, height) * 0.03))); // the gilded frame
+    const around = 2 * rim + 4;
+    const [roomW, roomH] = [side ? width - tray - around - 12 : width - around, side ? height - around - 6 : height - tray - around - 12];
     const ratio = image.width / image.height;
     const boardW = Math.min(roomW, roomH * ratio);
     const boardH = boardW / ratio;
     const [w, hh] = [boardW / state.cols, boardH / state.rows];
     const slot = tray - 10;
     lay = {
-      width, height, side, boardW, boardH, w, h: hh, slot,
-      x: side ? 6 + (roomW - boardW) / 2 : (width - boardW) / 2, y: side ? (height - boardH) / 2 : 6 + (roomH - boardH) / 2,
+      width, height, side, rim, boardW, boardH, w, h: hh, slot,
+      x: side ? rim + 2 + (roomW - boardW) / 2 : (width - boardW) / 2, y: side ? (height - boardH) / 2 - 2 : rim + 2 + (roomH - boardH) / 2,
       tray: side ? { x: width - tray - 2, y: 2, w: tray, h: height - 4 } : { x: 2, y: height - tray - 2, w: width - 4, h: tray },
       small: Math.min(1, (slot * 0.94) / (Math.max(w, hh) * (1 + ROOM * 1.55))),
     };
@@ -89,7 +91,40 @@ export function mount(root, { onMove, tell, say, ask, state: first, image }) {
     });
   }
 
-  const color = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  // A solid frame around a space: thick at the bottom, light from the top left.
+  function framed(x, y, w, hh, rim, material, round) {
+    const box = [x - rim, y - rim, w + 2 * rim, hh + 2 * rim];
+    ctx.save();
+    ctx.shadowColor = 'rgb(0 0 0 / .55)'; ctx.shadowBlur = 14 * dpr; ctx.shadowOffsetY = 7 * dpr;
+    ctx.fillStyle = '#2a160b';
+    ctx.beginPath(); ctx.roundRect(box[0], box[1] + 4, box[2], box[3], round + rim / 2); ctx.fill();
+    ctx.restore();
+    ctx.fillStyle = ctx.createPattern(material, 'repeat');
+    ctx.beginPath(); ctx.roundRect(...box, round + rim / 2); ctx.fill();
+    const light = ctx.createLinearGradient(box[0], box[1], box[0] + box[2], box[1] + box[3]);
+    light.addColorStop(0, 'rgb(255 245 215 / .55)'); light.addColorStop(0.4, 'rgb(255 245 215 / 0)'); light.addColorStop(1, 'rgb(0 0 0 / .4)');
+    ctx.fillStyle = light; ctx.fill();
+    ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgb(40 20 6 / .8)'; ctx.stroke();
+    if (rim < 9) return;
+    ctx.lineWidth = Math.max(1.5, rim * 0.16);
+    for (const [inset, tone] of [[0.3, 'rgb(70 42 8 / .65)'], [0.42, 'rgb(255 246 205 / .7)'], [0.86, 'rgb(70 42 8 / .7)']]) { ctx.strokeStyle = tone; ctx.strokeRect(box[0] + rim * inset, box[1] + rim * inset, box[2] - 2 * rim * inset, box[3] - 2 * rim * inset); }
+    // Carved corners.
+    for (const [cx, cy] of [[x, y], [x + w, y], [x, y + hh], [x + w, y + hh]]) {
+      const [mx, my] = [cx + (cx === x ? -rim / 2 : rim / 2), cy + (cy === y ? -rim / 2 : rim / 2)];
+      ctx.fillStyle = '#e9c56d'; ctx.strokeStyle = '#4a2d04'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.roundRect(mx - rim * 0.52, my - rim * 0.52, rim * 1.04, rim * 1.04, rim * 0.25); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(mx, my, rim * 0.26, 0, 7); ctx.fillStyle = '#fff0bd'; ctx.fill(); ctx.stroke();
+    }
+  }
+  // Green cloth, sunk a little deeper than what's around it.
+  function lined(x, y, w, hh, dark = 0) {
+    ctx.fillStyle = ctx.createPattern(materials.felt, 'repeat');
+    ctx.fillRect(x, y, w, hh);
+    if (dark) { ctx.fillStyle = `rgb(0 0 0 / ${dark})`; ctx.fillRect(x, y, w, hh); }
+    const shadow = ctx.createLinearGradient(0, y, 0, y + 16);
+    shadow.addColorStop(0, 'rgb(0 0 0 / .55)'); shadow.addColorStop(1, 'rgb(0 0 0 / 0)');
+    ctx.fillStyle = shadow; ctx.fillRect(x, y, w, 16);
+  }
   function put(i, x, y, k = 1, lift = 0) {
     const { canvas: one, w, h: ph } = art[i];
     ctx.save();
@@ -112,10 +147,8 @@ export function mount(root, { onMove, tell, say, ask, state: first, image }) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, lay.width, lay.height);
 
-    ctx.fillStyle = color('--brass');
-    ctx.beginPath(); ctx.roundRect(x - 5, y - 5, boardW + 10, boardH + 10, 6); ctx.fill();
-    ctx.fillStyle = color('--felt');
-    ctx.fillRect(x, y, boardW, boardH);
+    framed(x, y, boardW, boardH, lay.rim, materials.brass, 4);
+    lined(x, y, boardW, boardH);
     if (state.ghost) { ctx.globalAlpha = 0.26; ctx.drawImage(image, x, y, boardW, boardH); ctx.globalAlpha = 1; }
 
     state.pieces.forEach((p, i) => {
@@ -155,10 +188,10 @@ export function mount(root, { onMove, tell, say, ask, state: first, image }) {
       ctx.globalAlpha = 1;
       if (part < 1) more = true;
     } else {
-      ctx.fillStyle = color('--felt-dark');
-      ctx.strokeStyle = color('--brass');
-      ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.roundRect(tray.x, tray.y, tray.w, tray.h, 10); ctx.fill(); ctx.stroke();
+      const wall = 7;
+      framed(tray.x + wall, tray.y + wall, tray.w - 2 * wall, tray.h - 2 * wall, wall, materials.mahogany, 5);
+      lined(tray.x + wall, tray.y + wall, tray.w - 2 * wall, tray.h - 2 * wall, 0.35);
+      ctx.beginPath(); ctx.rect(tray.x + wall, tray.y + wall, tray.w - 2 * wall, tray.h - 2 * wall);
       ctx.save();
       ctx.clip();
       inTray().forEach((i, n) => {

@@ -1,22 +1,20 @@
 // The drawer. Blocks are dragged along their length.
 
-import { draw, h } from '../../shell/dom.js';
+import { h } from '../../shell/dom.js';
 import { T } from '../../text.js';
 import { SIZE, room } from './rules.js';
-
-const KEY = '<svg viewBox="0 0 120 60" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#4a3210" stroke-width="13"><circle cx="28" cy="30" r="14"/><path d="M42 30h64M88 30v14M102 30v14"/></g><g stroke="#f0cb67" stroke-width="7"><circle cx="28" cy="30" r="14"/><path d="M42 30h64M88 30v14M102 30v14"/></g></svg>';
 
 export function mount(root, { onMove, state: first }) {
   const t = T.g.blocks;
   const floor = h('div', { class: 'floor' });
-  const board = h('div', { class: 'board blocks', style: `--cols:${SIZE};--rows:${SIZE}` }, floor, h('div', { class: 'gap' }));
+  const board = h('div', { class: 'board blocks', style: `--cols:${SIZE};--rows:${SIZE}` }, floor, h('div', { class: 'gap' }), h('div', { class: 'pull' }));
   const target = h('div', { class: 'target', hidden: true });
   root.append(board);
   let state = first;
   let drag = null; // { n, id, from, at, low, high }
 
   const blocks = first.blocks.map(({ long, across }, n) => {
-    const el = h('button', { type: 'button', class: `block ${across ? 'across' : 'down'} long${long} wood${n % 4}${n ? '' : ' key'}`, style: `--long:${long}` }, !n && draw(KEY));
+    const el = h('button', { type: 'button', class: `block ${across ? 'across' : 'down'} long${long} wood${n % 4}${n ? '' : ' key'}`, style: `--long:${long}` }, !n && h('img', { src: 'images/key.webp', alt: '', draggable: 'false' }));
     el.addEventListener('pointerdown', (e) => {
       if (drag || e.button) return;
       const [low, high] = room(state.blocks, n);

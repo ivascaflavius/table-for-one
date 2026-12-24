@@ -48,7 +48,7 @@ export const en = {
   tunes: 'Tunes',
   tuneNames: { piano: 'Piano', gramophone: 'Gramophone' },
   tableTop: 'Table top',
-  tableTops: { marble: 'Pale marble', green: 'Green marble' },
+  tableTops: { wood: 'Walnut', cloth: 'Checked cloth' },
   throwsSetting: 'Rock Paper Scissors for who starts',
   guidesSetting: 'Explain each game the first time',
   on: 'On',
@@ -208,8 +208,8 @@ export const en = {
       card: (n) => `Card ${n}`,
       hidden: 'face down',
       motifs: {
-        cup: 'coffee cup', croissant: 'croissant', watch: 'pocket watch', paper: 'newspaper', violin: 'violin', key: 'key', umbrella: 'umbrella', hat: 'hat',
-        teapot: 'teapot', cake: 'slice of cake', glasses: 'glasses', bell: 'bell', candle: 'candle', letter: 'letter', rose: 'rose',
+        cat: 'cat', lamp: 'table lamp', plant: 'ivy', gramophone: 'gramophone', machine: 'coffee machine', waiter: 'the waiter', cup: 'coffee cup', cuckoo: 'cuckoo clock',
+        tram: 'tram', boat: 'fishing boat', turtle: 'turtle', fish: 'clownfish', lantern: 'lantern', cake: 'tower of cream puffs', armchair: 'armchair',
       },
     },
     noughts: {
@@ -264,10 +264,10 @@ export const en = {
     drew: ['Neither of us, then.', 'An honest draw.', 'Call it even.'],
   },
   cafe: {
-    label: 'A café window with a marble table in front of it',
+    label: 'An old café, seen from your table',
     next: (n, what) => `${n === 1 ? '1 more star' : `${n} more stars`}: ${what}`,
     all: 'The café is complete.',
-    things: { lamp: 'a reading lamp', plant: 'a plant', gramophone: 'a gramophone', cat: 'a cat', clocks: 'a shelf of old clocks', lights: 'string lights', marble: 'a green marble table top', machine: 'the golden espresso machine' },
+    things: { lamp: 'a reading lamp', plant: 'a plant', gramophone: 'a gramophone', cat: 'a cat', clocks: 'a shelf of old clocks', lights: 'string lights', cloth: 'a checked tablecloth', machine: 'the golden espresso machine' },
     title: 'The café',
     note: 'Every star brings the café closer to its old self.',
     here: 'here',
@@ -315,7 +315,7 @@ export const en = {
     bad: 'That isn’t a backup from this game.',
   },
   aboutPage: {
-    author: 'An idea by Flavius Ivașca, expanded and built using AI. The jigsaw paintings are AI-generated too.',
+    author: 'An idea by Flavius Ivașca, expanded and built using AI. The café, the waiter and the paintings are AI-generated too.',
     profile: 'Flavius on GitHub',
     source: 'Source code',
     duels: 'Two of you? Play Dozen Duels',

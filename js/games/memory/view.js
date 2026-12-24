@@ -1,9 +1,9 @@
 // The Memory table: cards that turn over.
 
-import { arrowKeys, draw, h, watchSize } from '../../shell/dom.js';
+import { arrowKeys, h, watchSize } from '../../shell/dom.js';
 import { createTimers } from '../../shell/motion.js';
 import { T } from '../../text.js';
-import { motif } from './motifs.js';
+import { MOTIFS } from './rules.js';
 
 const LOOK_MS = 1000;
 const SHAPES = { 4: [2, 2], 16: [4, 4], 20: [4, 5], 30: [5, 6] };
@@ -11,14 +11,14 @@ const SHAPES = { 4: [2, 2], 16: [4, 4], 20: [4, 5], 30: [5, 6] };
 export function mount(root, { onMove, state: first }) {
   const t = T.g.memory;
   const timers = createTimers();
-  const board = h('div', { class: 'board felt memory' });
+  const board = h('div', { class: 'board memory' });
   let state = first;
   let up = new Set(first.open);
   let cols = 4;
 
   const cards = first.cards.map((name, i) => {
     const el = h('button', { type: 'button', class: 'card', onclick: () => onMove({ type: 'flip', card: i }) },
-      h('span', { class: 'turner' }, h('span', { class: 'back' }), h('span', { class: 'face' }, draw(motif(name)))));
+      h('span', { class: 'turner' }, h('span', { class: 'back' }), h('span', { class: 'face' }, h('i', { style: `background-position:${(MOTIFS.indexOf(name) % 5) * 25}% ${Math.floor(MOTIFS.indexOf(name) / 5) * 50}%` }))));
     return el;
   });
   board.append(...cards);

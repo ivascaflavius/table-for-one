@@ -2,40 +2,42 @@
 
 import { arrowKeys, draw, h } from '../../shell/dom.js';
 import { T } from '../../text.js';
-import { SIDES, flow, maskAt, pressureAt } from './rules.js';
+import { SIDES, flow, maskAt, pressureAt, turned } from './rules.js';
 
 const ENDS = { 1: [50, -1], 2: [101, 50], 4: [50, 101], 8: [-1, 50] };
-const FLANGE = { 1: 'M27 0h46v9H27z', 2: 'M91 27h9v46h-9z', 4: 'M27 91h46v9H27z', 8: 'M0 27h9v46H0z' };
 const sidesOf = (mask) => SIDES.filter((side) => mask & side);
+// Where each shape stands in images/pipes.webp, and which way it opens there.
+const SHAPES = [[4, 0], [5, 1], [3, 2], [7, 3], [15, 4]];
 
+/** A picture of the piece, turned to fit, with the steam that can run through it. */
 function pipe(mask) {
+  const [, place, quarters] = SHAPES.flatMap(([shape, n]) => [0, 1, 2, 3].map((q) => [turned(shape, q), n, q])).find(([shape]) => shape === mask);
+  const at = (side) => ENDS[side].join(' ');
   const sides = sidesOf(mask);
   // Two sides make one smooth line; more meet in the middle.
-  const at = (side) => ENDS[side].join(' ');
   const line = sides.length === 2 && mask !== 5 && mask !== 10 ? `M${at(sides[0])}Q50 50 ${at(sides[1])}` : sides.map((side) => `M50 50L${at(side)}`).join('');
-  return `<svg viewBox="0 0 100 100" fill="none" stroke-linejoin="round">
-    <path d="${line}" stroke="#43240f" stroke-width="40"/>
-    <path d="${line}" stroke="var(--copper)" stroke-width="32"/>
-    <path d="${line}" stroke="var(--copper-light)" stroke-width="16"/>
-    <path class="steam" d="${line}" stroke="#fffdf6" stroke-width="13" stroke-linecap="round" stroke-dasharray="16 11"/>
-    ${sides.map((side) => `<path d="${FLANGE[side]}" fill="var(--copper)" stroke="#43240f" stroke-width="4"/>`).join('')}</svg>`;
+  return [
+    h('i', { class: 'copper', style: `background-position:${place * 25}% 0;transform:rotate(${quarters * 90}deg)` }),
+    draw(`<svg class="steam" viewBox="0 0 100 100" fill="none" stroke-linecap="round"><path d="${line}" class="glow"/><path d="${line}" class="puff-line"/></svg>`),
+  ];
 }
 
 const MARKS = { a: '<circle cx="50" cy="50" r="8" fill="#fffaf0"/>', b: '<path d="M50 40l10 18H40z" fill="#fffaf0"/>' };
-const boiler = (n) => `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#8f3126" stroke="#3a1710" stroke-width="4"/><circle cx="50" cy="50" r="28" fill="#fffaf0" stroke="#d8b04f" stroke-width="5"/><text x="50" y="62" class="dial">${n}</text></svg>`;
-const gauge = (need) => `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="35" fill="#fffaf0" stroke="#3a281f" stroke-width="3"/><circle class="ring" cx="50" cy="50" r="31" fill="none" stroke="#d8b04f" stroke-width="6"/><path d="M27 58a24 24 0 0 1 46 0" fill="none" stroke="#c9bba4" stroke-width="5"/><g class="needle"><path d="M50 54V31" stroke="#a8382c" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="54" r="5" fill="#3a281f"/></g><text x="50" y="78" class="dial small">${need}</text></svg>`;
-const valve = (mark) => `<svg viewBox="0 0 100 100"><rect x="26" y="26" width="48" height="48" rx="10" fill="#a8382c" stroke="#3a1710" stroke-width="4"/><g class="gate"><path d="M34 50h32" stroke="#fffaf0" stroke-width="0"/></g><circle cx="50" cy="50" r="15" fill="#3a1710"/>${MARKS[mark]}</svg>`;
-const wheel = (mark) => `<svg viewBox="0 0 100 100"><g fill="none" stroke="#3a1710" stroke-width="13"><circle cx="50" cy="50" r="27"/><path d="M50 23v54M23 50h54"/></g><g fill="none" stroke="#d8b04f" stroke-width="7"><circle cx="50" cy="50" r="27"/><path d="M50 23v54M23 50h54"/></g><circle cx="50" cy="50" r="14" fill="#3a1710"/>${MARKS[mark]}</svg>`;
+const fitting = (n, more = '') => [h('i', { class: 'fitting', style: `background-position:${n * 25}% 0` }), draw(`<svg viewBox="0 0 100 100">${more}</svg>`)];
+const boiler = (n) => fitting(0, `<text x="50" y="62" class="dial">${n}</text>`);
+const gauge = (need) => fitting(1, `<circle class="ring" cx="50" cy="50" r="38.500" fill="none"/><g class="needle"><path d="M50 57V27" stroke="#8f1d12" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="53" r="6" fill="#3a281f"/></g><text x="50" y="80" class="dial small">${need}</text>`);
+const valve = (mark) => [h('i', { class: 'fitting open-valve', style: 'background-position:75% 0' }), ...fitting(2, MARKS[mark])];
+const wheel = (mark) => fitting(4, MARKS[mark]);
 
 export function mount(root, { onMove, state: first }) {
   const t = T.g.pipes;
-  const board = h('div', { class: 'board felt pipes' });
+  const board = h('div', { class: 'board pipes' });
   board.style.setProperty('--cols', first.cols);
   board.style.setProperty('--rows', first.pieces.length / first.cols);
   const cells = first.pieces.map((piece, cell) => {
     const top = piece.kind === 'boiler' ? boiler(first.pressure) : piece.kind === 'gauge' ? gauge(piece.need) : piece.valve ? valve(piece.valve) : piece.wheel ? wheel(piece.wheel) : '';
     return h('button', { type: 'button', class: `cell ${piece.kind}${piece.valve ? ' valve' : ''}${piece.wheel ? ' wheel' : ''}`, onclick: () => onMove({ type: 'turn', cell }) },
-      h('span', { class: 'pipe' }, draw(pipe(piece.mask))), top && h('span', { class: 'top' }, draw(top)), h('span', { class: 'puffs' }));
+      h('span', { class: 'pipe' }, pipe(piece.mask)), top && h('span', { class: 'top' }, top), h('span', { class: 'puffs' }));
   });
   board.append(...cells);
   root.append(board);

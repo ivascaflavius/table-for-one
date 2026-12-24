@@ -50,7 +50,7 @@ export const ro = {
   tunes: 'Melodii',
   tuneNames: { piano: 'Pian', gramophone: 'Gramofon' },
   tableTop: 'Blatul mesei',
-  tableTops: { marble: 'Marmură albă', green: 'Marmură verde' },
+  tableTops: { wood: 'Nuc', cloth: 'Față de masă' },
   throwsSetting: 'Piatră, hârtie, foarfecă pentru cine începe',
   guidesSetting: 'Explică fiecare joc prima dată',
   on: 'Da',
@@ -210,8 +210,8 @@ export const ro = {
       card: (n) => `Cartea ${n}`,
       hidden: 'cu fața în jos',
       motifs: {
-        cup: 'ceașcă de cafea', croissant: 'corn', watch: 'ceas de buzunar', paper: 'ziar', violin: 'vioară', key: 'cheie', umbrella: 'umbrelă', hat: 'pălărie',
-        teapot: 'ceainic', cake: 'felie de tort', glasses: 'ochelari', bell: 'clopoțel', candle: 'lumânare', letter: 'scrisoare', rose: 'trandafir',
+        cat: 'pisică', lamp: 'lampă', plant: 'iederă', gramophone: 'gramofon', machine: 'mașină de cafea', waiter: 'chelnerul', cup: 'ceașcă de cafea', cuckoo: 'ceas cu cuc',
+        tram: 'tramvai', boat: 'barcă de pescuit', turtle: 'țestoasă', fish: 'pește-clovn', lantern: 'felinar', cake: 'turn de choux', armchair: 'fotoliu',
       },
     },
     noughts: {
@@ -266,10 +266,10 @@ export const ro = {
     drew: ['Atunci, niciunul.', 'O remiză cinstită.', 'Suntem chit.'],
   },
   cafe: {
-    label: 'O vitrină de cafenea cu o masă de marmură în față',
+    label: 'O cafenea veche, văzută de la masa ta',
     next: (n, what) => `Încă ${stars(n)}: ${what}`,
     all: 'Cafeneaua e completă.',
-    things: { lamp: 'o lampă de citit', plant: 'o plantă', gramophone: 'un gramofon', cat: 'o pisică', clocks: 'un raft cu ceasuri vechi', lights: 'ghirlande de lumini', marble: 'un blat de marmură verde', machine: 'espressorul auriu' },
+    things: { lamp: 'o lampă de citit', plant: 'o plantă', gramophone: 'un gramofon', cat: 'o pisică', clocks: 'un raft cu ceasuri vechi', lights: 'ghirlande de lumini', cloth: 'o față de masă în carouri', machine: 'espressorul auriu' },
     title: 'Cafeneaua',
     note: 'Fiecare stea aduce cafeneaua mai aproape de ce a fost.',
     here: 'aici',
@@ -317,7 +317,7 @@ export const ro = {
     bad: 'Asta nu e o copie din acest joc.',
   },
   aboutPage: {
-    author: 'O idee de Flavius Ivașca, dezvoltată și construită cu ajutorul AI. Și tablourile din puzzle sunt generate cu AI.',
+    author: 'O idee de Flavius Ivașca, dezvoltată și construită cu ajutorul AI. Și cafeneaua, chelnerul și tablourile sunt generate cu AI.',
     profile: 'Flavius pe GitHub',
     source: 'Codul sursă',
     duels: 'Sunteți doi? Jucați Dozen Duels',

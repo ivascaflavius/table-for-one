@@ -4,7 +4,7 @@ How the game works and why it's built the way it is. For playing it and running 
 
 ## 1. Overview
 
-Table for One is a collection of eight games for one player: six puzzles, and two short games against the computer. You sit at a marble table by the window of an old café. Every game is laid out on that table, and as you collect stars the café around it comes to life.
+Table for One is a collection of eight games for one player: six puzzles, and two short games against the computer. You sit at a walnut table by the window of an old café. Every game is laid out on that table, and as you collect stars the café around it comes to life.
 
 It's the solo companion to [Dozen Duels](https://github.com/ivascaflavius/dozen-duels), and replaces the older separate Tic-Tac-Toe, Pipes and Memory games.
 
@@ -200,7 +200,7 @@ Slide the coins together, and keep a few for a rainy day.
 Find the pairs in as few turns as you can.
 
 - Turn over two cards. A pair stays open, anything else turns back. Turning two cards is one turn.
-- The cards show things from the café: a pastry, a pocket watch, a newspaper, a violin. Each is recognisable by its shape alone.
+- The cards show things from the café and from its paintings: the cat, a lamp, a tram, a turtle. Each is recognisable by its shape alone.
 
 | Level | Cards | Great (★★★) | Good (★★) |
 |---|---|---|---|
@@ -233,7 +233,7 @@ Best of three against the waiter.
 ### 3.10 The waiter
 A polite clockwork gentleman in a waistcoat, who plays the two versus games.
 
-- He moves at the edge of the table: thinks, places a piece, bows when he loses. On Strong his gears turn faster.
+- He moves at the edge of the table: thinks, places a piece, bows when he loses. The cog beside his portrait turns while he thinks, faster on Strong.
 - He speaks in short lines, seldom, and never mocks. Every line is on screen as text and none is needed to play.
 - He answers within 300 ms, plus a short pause so that it feels like a turn.
 
@@ -257,14 +257,28 @@ Games go by the names above. "Don't Spill" was called Tripwire while planning, b
 ## 4. The café
 
 ### 4.1 Look
-- **The table:** pale marble with soft grey veins and a brass rim, seen from above. Every game sits on it. Boards are framed in the same brass, with trays of dark green felt.
-- **The room:** on the menu you see across the table to the window. In a game only the table is left, so the board stands out.
-- **Colours:** marble, dark coffee, brass and bottle green, with a warm red for alerts. Brass is for edges and ornaments, never for text, because it's too pale to read.
-- **By day,** the light theme: clear window, soft shadows. **In the evening,** the dark one: lamplight, dark marble, lights in the street.
+- **A storybook café:** drawn in ink and warm watercolour, with real depth and light. Never flat shapes in plain colours.
+- **The table:** dark walnut planks, seen from above, with nail holes and the ring of somebody's cup. Everything lies on it.
+- **The room:** on the menu you look across the table to the window. In a game only the table is left, so the board stands out. On a wide screen the café fills the left half and the menu lies on the table beside it.
+- **Everything is made of something,** and its light comes from the top left. Forward buttons are green enamel with a brass rim, the others are mahogany plaques, counts are engraved on brass. Tiles and dialogs are thick paper with a gilded line.
+- **Each game is its own object:**
+
+| Game | Made of |
+|---|---|
+| Steam Pipes | Copper pipes on cream enamel, in a riveted brass frame: the front of the coffee machine |
+| Don't Spill | Silver covers and porcelain on a waiter's tray, on wine-red damask |
+| Jigsaw | A gilded picture frame, with the loose pieces in a mahogany box |
+| Sliding Blocks | A walnut drawer with finger joints, felt and a brass handle; blocks of oak, walnut and mahogany |
+| Small Change | Embossed coins in a stitched leather tray, and a glass jar that fills with tips |
+| Memory | Playing cards on green felt, edged with leather |
+| Tic-Tac-Toe | Chalk on the café's slate |
+| Four in a Row | Glass discs behind green enamel, in a heavy brass stand |
+
+- **By day,** the light theme: morning in the street, paper. **In the evening,** the dark one: blue dusk, lamplight, and dark leather instead of paper.
 - **Weather** at the window is chosen each day by the date: sun, clouds, rain or snow. It's decoration only.
-- **Drawing:** SVG and CSS, with canvas for the jigsaw. Everything is original and drawn in code, apart from the jigsaw paintings.
+- **Pictures:** the café, the waiter, the jigsaw paintings and what arrives in the room were made with an AI image generator. The textures and pieces are drawn in code and saved as small WebP files, so a phone doesn't have to work them out. `tools/art/` makes them all.
 - **Motion:** pieces have a little weight. Most animations last under 400 ms and never hold up the next move. With reduced motion on, they become fades, and steam and weather stand still.
-- It must not look like Dozen Duels: stone and metal here, wood there.
+- It must not look like Dozen Duels: a dark table with metal, leather and enamel here, pale pine there.
 
 ### 4.2 The café fills up
 Stars add things to the room, and they stay.
@@ -274,15 +288,15 @@ Stars add things to the room, and they stay.
 | 3 | A reading lamp |
 | 8 | A plant on the windowsill |
 | 15 | A gramophone, with a second set of tunes |
-| 23 | A cat, asleep on the chair opposite |
+| 23 | A cat, asleep on the table |
 | 32 | A shelf of old clocks |
 | 42 | String lights outside |
-| 54 | A second table top: dark green marble |
+| 54 | A second table top: a red checked cloth |
 | 72 | The golden espresso machine |
 
 - They change how it looks and sounds, never how it plays.
 - What's next, and how many stars it takes, is always shown. Nothing is secret.
-- The cat sometimes stretches, follows the pointer with its eyes, or watches a coin. Tapping it makes it purr. It never sits on the board.
+- Tapping the cat makes it purr. It never sits on the board.
 
 ## 5. Coming back
 
@@ -337,6 +351,7 @@ index.html  style.css  LICENSE
 manifest.webmanifest  icons/
 sw.js                offline copy of every file
 art/                 the cover
+images/              the café, the waiter, textures and pieces
 pictures/            the jigsaw paintings, large and small
 js/
   main.js            startup, menu, dialogs
@@ -350,7 +365,7 @@ js/
     cafe.js          the room, the weather, the cat
     waiter.js        his drawing and his lines
     versus.js  throw.js  throw-view.js   what both games against him share
-    marble.js  icons.js  dom.js  motion.js
+    icons.js  dom.js  motion.js
     profile.js  rng.js  settings.js
     navigation.js  updates.js  phone.js  errors.js
     audio.js  demo.js
@@ -366,6 +381,7 @@ tools/
   make-drawers.js    finds the drawers for Sliding Blocks
   list-files.js      updates the offline list in sw.js
   prepare-pictures.py  crops and scales pictures, and removes hidden data
+  art/               makes images/ and the icons
 tests/
 ```
 
@@ -418,7 +434,7 @@ export default {
 
 ### 7.6 Sound
 - Made in the browser, with no files to download. It starts after the first tap and stops when the page is hidden.
-- **Effects:** porcelain, coins, steam, a wooden drawer, cards on marble.
+- **Effects:** porcelain, coins, steam, a wooden drawer, cards on felt.
 - **Music:** a slow café waltz on piano and accordion, very quiet. The gramophone adds a second set.
 - Separate volumes for effects and music, and a mute button on the pause menu. Nothing is told by sound alone.
 
@@ -427,6 +443,7 @@ export default {
 | What | Target on a mid-range phone |
 |---|---|
 | First load, without pictures | Under 300 KB compressed |
+| Pictures on the menu | Under 600 KB |
 | Response to a tap | Visible within 100 ms |
 | Opening a game | Under half a second |
 | Dragging a piece of a 48-piece jigsaw | 60 frames a second |

@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import memory from '../js/games/memory/index.js';
 import { LEVELS, MOTIFS } from '../js/games/memory/rules.js';
-import { DRAWN } from '../js/games/memory/motifs.js';
 import { T } from '../js/text.js';
 import { checkRound, playAll } from './helpers.js';
 import { createRound } from '../js/shell/round.js';
@@ -45,7 +44,7 @@ test('two cards are one turn, a pair stays open, others turn back with the next 
 
 test('stars follow the targets, to the turn', () => {
   for (const { pairs, great, good } of LEVELS) {
-    const s = { cards: Array(pairs * 2).fill('cup'), found: Array(pairs * 2).fill(0), great, good };
+    const s = { cards: Array(pairs * 2).fill('cat'), found: Array(pairs * 2).fill(0), great, good };
     assert.deepEqual([great, great + 1, good, good + 1].map((turns) => memory.result({ ...s, turns }).stars), [3, 2, 2, 1]);
   }
 });
@@ -58,8 +57,8 @@ test('the great target is within reach for a good memory, but not a gift', () =>
   });
 });
 
-test('every picture is drawn and named', () => {
-  assert.deepEqual([...DRAWN].sort(), [...MOTIFS].sort());
+test('every picture has a name, and there are enough for the hardest level', () => {
+  assert.equal(MOTIFS.length, 15);
   assert.deepEqual(Object.keys(T.g.memory.motifs).sort(), [...MOTIFS].sort());
 });
 

@@ -9,7 +9,6 @@ import { h } from './shell/dom.js';
 import { createNavigation } from './shell/navigation.js';
 import { keepAwake, preventAccidents, watchTouches } from './shell/phone.js';
 import { playSound, setMusic, startAudio } from './shell/audio.js';
-import { marble } from './shell/marble.js';
 import { arrivedBetween } from './shell/cafe.js';
 import { createRound, isValidRound } from './shell/round.js';
 import { totalStars } from './shell/records.js';
@@ -215,7 +214,6 @@ const navigation = createNavigation({ where: () => ({ screen: app.screen, dialog
 
 document.documentElement.lang = language;
 document.documentElement.dataset.version = APP_VERSION; // for errors.js
-document.body.prepend(marble());
 window.addEventListener('app-broken', () => { keepAwake(0); setMusic(false); });
 window.addEventListener('save-failed', () => open('note', { text: T.notSaved }));
 applyLook();
@@ -242,6 +240,9 @@ setTimeout(async () => {
   const { PICTURES, large } = await import('./games/jigsaw/album.js');
   for (const picture of PICTURES) await fetch(large(picture)).catch(() => {});
 }, 8000);
+
+// The café has a painting for the day and one for the evening.
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (app.screen === 'menu') render(); });
 
 Updates.startUpdates(() => { if (app.screen === 'menu' && !app.dialogs.length) render(); });
 

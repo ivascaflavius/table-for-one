@@ -4,7 +4,8 @@
 
 import { randomFrom, shuffled } from '../../shell/rng.js';
 
-export const MOTIFS = ['cup', 'croissant', 'watch', 'paper', 'violin', 'key', 'umbrella', 'hat', 'teapot', 'cake', 'glasses', 'bell', 'candle', 'letter', 'rose'];
+// In the order they stand in images/cards.webp, five to a row.
+export const MOTIFS = ['cat', 'lamp', 'plant', 'gramophone', 'machine', 'waiter', 'cup', 'cuckoo', 'tram', 'boat', 'turtle', 'fish', 'lantern', 'cake', 'armchair'];
 export const LEVELS = [
   { pairs: 8, great: 15, good: 21 },
   { pairs: 10, great: 19, good: 26 },

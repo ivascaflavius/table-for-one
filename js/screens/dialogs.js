@@ -32,6 +32,7 @@ const volumes = () => Object.entries(T.volumes).map(([id, label]) => h('label', 
   onchange: () => { if (id === 'sound') playSound('tap'); },
 })));
 
+const thingPicture = (id) => !['lights', 'cloth'].includes(id) && h('img', { src: `images/${id}.webp`, alt: '' });
 const closing = (app, label = T.close) => [button(label, app.close, 'quiet')];
 
 /** Sends a finished round, and says how that went on the button itself. */
@@ -80,7 +81,7 @@ export const dialogs = {
         !result.outcome && h('p', { class: 'soft' }, T.result.time(round.ms / 1000)),
         news.better && h('p', { class: 'good' }, T.result.better),
         news.today && h('p', { class: 'good' }, T.result.today),
-        arrived.map((id) => h('p', { class: 'arrived' }, T.result.arrived(T.cafe.things[id]))),
+        arrived.map((id) => h('p', { class: 'arrived' }, thingPicture(id), h('span', {}, T.result.arrived(T.cafe.things[id])))),
         dialog.sent === 'failed' && h('label', { class: 'copy' }, T.result.copyThis, h('textarea', { readonly: true, rows: 3 }, dialog.text)),
       ],
       end: [
@@ -125,7 +126,7 @@ export const dialogs = {
     return {
       title: T.cafe.title,
       body: [h('p', { class: 'soft' }, T.cafe.note), h('ul', { class: 'arrivals' }, ARRIVALS.map(({ at, id }) => h('li', { class: hasArrived(id, total) ? 'here' : '' },
-        icon(hasArrived(id, total) ? 'tick' : 'star'), h('span', {}, T.cafe.things[id]), h('small', {}, hasArrived(id, total) ? T.cafe.here : T.cafe.away(at)))))],
+        thingPicture(id) || h('span'), h('span', {}, T.cafe.things[id]), icon(hasArrived(id, total) ? 'tick' : 'star'), h('small', {}, hasArrived(id, total) ? T.cafe.here : T.cafe.away(at)))))],
       end: closing(app),
     };
   },
@@ -140,7 +141,7 @@ export const dialogs = {
       body: [
         choices(T.language, LANGUAGES, language, (id) => { saveSettings({ language: id }); location.reload(); }),
         choices(T.theme, T.themes, now.theme, (theme) => set({ theme })),
-        hasArrived('marble', total) && choices(T.tableTop, T.tableTops, now.tableTop, (tableTop) => set({ tableTop })),
+        hasArrived('cloth', total) && choices(T.tableTop, T.tableTops, now.tableTop, (tableTop) => set({ tableTop })),
         ...volumes(),
         hasArrived('gramophone', total) && choices(T.tunes, T.tuneNames, now.tunes, (tunes) => set({ tunes })),
         h('div', { class: 'row' }, mute(app)),

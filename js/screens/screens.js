@@ -10,6 +10,7 @@ import { LEVELS } from '../shell/round.js';
 import { GAMES, MOST_STARS, lineOf, starsOf, totalStars } from '../shell/records.js';
 import { DAILY_LEVEL, gameOn, insteadOn, monthGrid, today } from '../shell/daily.js';
 import { load, store } from '../shell/save.js';
+import { getSettings } from '../shell/settings.js';
 import { playSound } from '../shell/audio.js';
 import * as Updates from '../shell/updates.js';
 import { LIST, isGame, ready } from '../games/index.js';
@@ -37,6 +38,8 @@ function todayCard(app) {
     emblem(id), h('span', { class: 'name' }, h('small', {}, T.today.title), done ? T.today.done(T.g[id].name) : T.today.ready(T.g[id].name)), done ? icon('tick') : icon('next'));
 }
 
+const isEvening = () => { const { theme } = getSettings(); return theme === 'dark' || (theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches); };
+
 let calendar = null; // the month being looked at: [year, month]
 
 export const screens = {
@@ -47,7 +50,7 @@ export const screens = {
     if (fresh.length) store('fresh', null);
     return [
       h('h1', { class: 'hidden' }, T.title),
-      h('div', { class: 'cafe' }, cafe({ stars: total, day: today(), fresh, onCat: () => playSound('purr') })),
+      h('div', { class: 'cafe' }, h('div', { class: 'sign', 'aria-hidden': 'true' }, h('span', {}, T.title)), cafe({ stars: total, day: today(), evening: isEvening(), fresh, onCat: () => playSound('purr') })),
       h('div', { class: 'scroll' }, h('div', { class: 'tiles' }, todayCard(app), LIST.map((game) => tile(app, game))),
         button([icon('star'), next ? T.cafe.next(next.at - total, T.cafe.things[next.id]) : T.cafe.all], () => app.open('cafe'), 'quiet chip')),
       h('nav', { class: 'row foot' },

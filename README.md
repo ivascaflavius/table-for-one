@@ -1,8 +1,8 @@
-![Table for One: eight quiet games at a café table](art/cover.png)
+![Table for One: eight quiet games at a café table](art/cover.jpg)
 
 # Table for One
 
-Eight quiet games for one, at a marble table by the window of an old café.
+Eight quiet games for one, at a walnut table by the window of an old café.
 
 ### [▶ Play it now](https://ivascaflavius.github.io/table-for-one/)
 
@@ -55,6 +55,7 @@ npm test
 - `js/shell/`: what the games share, such as rounds, stars, sound, the café and the waiter
 - `js/screens/`: menus and dialogs
 - `js/text/`: all wording, in English and Romanian
+- `images/`: the café, the waiter, and what everything is made of
 - `pictures/`: the jigsaw paintings
 
 Three things to remember:
@@ -69,7 +70,7 @@ Pushing to `main` runs the tests and publishes to GitHub Pages if they pass. In 
 
 ## Credits
 
-An idea by [Flavius Ivașca](https://github.com/ivascaflavius), expanded and built using AI. The jigsaw paintings are AI-generated.
+An idea by [Flavius Ivașca](https://github.com/ivascaflavius), expanded and built using AI. The café, the waiter, the things around him and the jigsaw paintings are AI-generated pictures. The boards, pipes, coins and cards are drawn in code.
 
 Lettering: [Yeseva One](https://fonts.google.com/specimen/Yeseva+One) by Jovanny Lemonad, under the [SIL Open Font License](fonts/LICENSE-yeseva.txt).
 

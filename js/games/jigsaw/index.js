@@ -1,6 +1,6 @@
 import { T } from '../../text.js';
 import { h } from '../../shell/dom.js';
-import { cupIcon, icon } from '../../shell/icons.js';
+import { icon, seal } from '../../shell/icons.js';
 import { getBook, loadRound, saveRound } from '../../shell/profile.js';
 import { newSeed as newCut, pickOne, randomFrom } from '../../shell/rng.js';
 import { load, store } from '../../shell/save.js';
@@ -13,12 +13,19 @@ import { mount } from './view.js';
 const t = T.g.jigsaw;
 let image = null; // the picture of the round being played
 let example = null; // the one in how to play
+const materials = {}; // what the frame and the tray are made of
+
+async function fetchPicture(src) {
+  const picture = new Image();
+  picture.src = src;
+  await picture.decode();
+  return picture;
+}
+async function prepareMaterials() {
+  await Promise.all(['brass', 'mahogany', 'felt'].map(async (name) => { materials[name] ??= await fetchPicture(`images/${name}.webp`); }));
+}
 async function prepareDemo() {
-  if (example) return;
-  const next = new Image();
-  next.src = small('harbour');
-  await next.decode();
-  example = next;
+  [example] = await Promise.all([example || fetchPicture(small('harbour')), prepareMaterials()]);
 }
 const ready = readPhotos();
 
@@ -26,10 +33,7 @@ export const srcOf = (picture, size = large) => (isOwn(picture) ? ownPhotos().fi
 
 async function prepare({ seed }) {
   await ready;
-  const next = new Image();
-  next.src = srcOf(pictureIn(seed)) || 'missing';
-  await next.decode();
-  image = next;
+  [image] = await Promise.all([fetchPicture(srcOf(pictureIn(seed)) || 'missing'), prepareMaterials()]);
 }
 
 /** The chosen picture, or one that hasn't been finished on this level. */
@@ -48,7 +52,7 @@ function album(app) {
   const choose = (picture) => { store('wish.jigsaw', picture); app.close(); };
   const card = (picture) => h('button', { type: 'button', class: 'painting', 'aria-pressed': String(wish === picture), onclick: () => choose(picture) },
     h('img', { src: srcOf(picture, small), alt: '', width: 240, height: 320, loading: 'lazy' }), h('span', {}, nameOf(picture)),
-    h('span', { class: 'stamps' }, (getBook().album[picture] || []).map((level) => { const cup = cupIcon(level); return cup; }), h('span', { class: 'hidden' }, (getBook().album[picture] || []).map((level) => T.levels[level]).join(', '))));
+    h('span', { class: 'stamps' }, (getBook().album[picture] || []).map((level) => seal(level)), h('span', { class: 'hidden' }, (getBook().album[picture] || []).map((level) => T.levels[level]).join(', '))));
   const picker = h('input', { type: 'file', accept: 'image/*', class: 'hidden', tabindex: -1, onchange: async (e) => {
     const [file] = e.target.files;
     if (!file) return;
@@ -93,7 +97,7 @@ export default {
   done: (s) => t.done(s.pieces.length),
   title: T.result.picture,
   soundFor: (before, after, move) => (after.done > before.done ? 'snap' : move.type === 'ghost' ? 'tap' : 'card'),
-  mount: (root, ctx) => mount(root, { ...ctx, image: ctx.image || image }),
+  mount: (root, ctx) => mount(root, { ...ctx, image: ctx.image || image, materials }),
 
   /** On the game's page: which picture comes next, and the way into the album. */
   extras: (app) => {
